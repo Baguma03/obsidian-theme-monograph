@@ -96,9 +96,9 @@ or affecting any other templates registered in the real config.
 ## Light/dark behaviour
 
 With Obsidian's appearance set to **Adapt to system**, Obsidian reads the
-system colour scheme once, at startup. On this Linux setup, switching the
+system colour scheme at startup. On some Linux desktops, switching the
 system's colour scheme while Obsidian is running is not picked up
-immediately — it takes effect after Obsidian is restarted. This is
+immediately; it takes effect after Obsidian is restarted. This is
 independent of Matugen: the light/dark palettes in this theme and in the
 Matugen snippet are both always present, waiting on whichever scheme
 Obsidian is currently in.
