@@ -91,8 +91,9 @@ Tables use compact, docs-like metrics from `src/_content.scss`:
 Callouts render as rounded cards (`--callout-radius: 12px`) with a tint of
 their callout colour and a translucent border. Because Obsidian 1.13's
 `--callout-color` is a full colour value (not an R, G, B triplet), tints use
-`color-mix(in oklch, var(--callout-color) 8%, transparent)` rather than the
-older `rgba(var(--callout-color-rgb), …)` pattern.
+`color-mix(in oklch, var(--callout-color) 8%, transparent)` rather than
+`rgba(var(--callout-color-rgb), …)`. Callout titles and content are set at
+14px, smaller than body text, so callouts read as asides.
 
 `note` and `info` callouts get a neutral treatment instead of their default
 colour: a grey tint mixed from `--text-normal` and a `--text-normal` title,
@@ -108,7 +109,7 @@ colour.
 
 Blockquotes keep Obsidian's side bar and open with a quote-mark icon (“, the
 Lucide `quote` icon rotated) in the accent colour, the way an icon opens a
-callout. The quoted text sits beside it in `--text-muted`. In live preview,
+callout. The quoted text sits beside it in `--text-muted` at 14px. In live preview,
 where each quoted line renders separately, the icon appears inline at the start
 of each quote's first line.
 

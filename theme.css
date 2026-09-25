@@ -327,8 +327,10 @@ body {
 
 .callout {
   background-color: color-mix(in oklch, var(--callout-color) 8%, transparent);
+  font-size: 14px;
 }
 .callout .callout-title {
+  --callout-title-size: 14px;
   align-items: center;
   gap: 10px;
 }
@@ -337,7 +339,6 @@ body {
 }
 .callout .callout-content {
   margin-top: 6px;
-  font-size: 0.925em;
   color: var(--text-normal);
 }
 .callout .callout-content > :first-child {
@@ -370,6 +371,7 @@ body {
 
 .markdown-rendered blockquote {
   position: relative;
+  font-size: 14px;
   padding-inline-start: calc(var(--slate-quote-text-inset) - var(--blockquote-border-thickness));
   color: var(--text-muted);
 }
@@ -387,6 +389,7 @@ body {
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  font-size: 14px;
   padding-inline-start: var(--slate-quote-text-inset) !important;
   text-indent: -1em !important;
   color: var(--text-muted);
