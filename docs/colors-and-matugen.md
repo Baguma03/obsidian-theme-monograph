@@ -32,6 +32,14 @@ Slate never sets an accent colour itself. Two things can supply one:
 
 Disabling the snippet returns control to Obsidian's Accent color setting.
 
+## Examples
+
+The same note with the accent taken from four different wallpapers:
+
+| Neutral | Blue | Green | Warm |
+| --- | --- | --- | --- |
+| ![Neutral accent](../assets/slate-neutral.png) | ![Blue accent](../assets/slate-blue.png) | ![Green accent](../assets/slate-green.png) | ![Warm accent](../assets/slate-warm.png) |
+
 ## Where the accent appears
 
 | Feature | Where it's set |

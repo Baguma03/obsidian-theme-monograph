@@ -1,6 +1,16 @@
 # Slate
 
-A documentation-site theme for Obsidian. Features:
+A documentation-site theme for Obsidian.
+
+![Slate with the interface hidden until hovered](assets/slate-focus.png)
+
+| Neutral | Blue | Green | Warm |
+| --- | --- | --- | --- |
+| ![Neutral accent](assets/slate-neutral.png) | ![Blue accent from the wallpaper](assets/slate-blue.png) | ![Green accent from the wallpaper](assets/slate-green.png) | ![Warm accent from the wallpaper](assets/slate-warm.png) |
+
+The blue, green and warm variants take their accent from the wallpaper through [Matugen](docs/colors-and-matugen.md).
+
+## Features
 
 - Wikipedia-style type: Libertinus Serif for H1, H2 and the note title, Inter for body text and the UI, and JetBrains Mono for code. All three are embedded, so the theme looks the same on any machine.
 - Neutral greys in light and dark mode. The accent colour comes from **Settings → Appearance → Accent color**, or from an optional Matugen wallpaper snippet.
