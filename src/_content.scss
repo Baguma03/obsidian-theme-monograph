@@ -1,0 +1,241 @@
+// Body content: code, tables, callouts, images, blockquotes.
+
+// Code blocks: page background, faint hairline border, generous radius
+body {
+    --slate-code-block-border: color-mix(in srgb, var(--text-normal) 10%, transparent);
+    --slate-code-block-radius: 12px;
+}
+
+.markdown-rendered pre {
+    background-color: transparent;
+    border: 1px solid var(--slate-code-block-border);
+    border-radius: var(--slate-code-block-radius);
+    padding: 14px 16px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+    background-color: transparent;
+    border-left: 1px solid var(--slate-code-block-border);
+    border-right: 1px solid var(--slate-code-block-border);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+    border-top: 1px solid var(--slate-code-block-border);
+    border-top-left-radius: var(--slate-code-block-radius);
+    border-top-right-radius: var(--slate-code-block-radius);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+    border-bottom: 1px solid var(--slate-code-block-border);
+    border-bottom-left-radius: var(--slate-code-block-radius);
+    border-bottom-right-radius: var(--slate-code-block-radius);
+}
+
+// Live preview's language label and copy button stay quiet like the docs
+.markdown-source-view.mod-cm6 .code-block-flair,
+.markdown-rendered pre .copy-code-button {
+    color: var(--text-faint);
+    background: transparent;
+}
+
+// Inline code chip: soft tint, no border (Obsidian also borders the
+// live-preview backtick spans through these variables)
+body {
+    --code-border-width: 0;
+    --code-border-color: transparent;
+}
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+    color: var(--code-normal);
+    background-color: color-mix(in srgb, var(--text-normal) 8%, transparent);
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.85em;
+    padding: 0.15em 0.4em;
+}
+
+// Links: normal text colour, semibold, accent underline; accent text on hover
+body {
+    --link-color: var(--text-normal);
+    --link-color-hover: var(--text-accent);
+    --link-external-color: var(--text-normal);
+    --link-external-color-hover: var(--text-accent);
+    --link-decoration: underline;
+    --link-decoration-hover: underline;
+    --link-external-decoration: underline;
+    --link-external-decoration-hover: underline;
+    --link-weight: 600;
+}
+
+.markdown-rendered a,
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+    font-weight: var(--link-weight);
+    text-decoration-color: var(--text-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+}
+
+// Italic emphasis in the accent colour
+body {
+    --italic-color: var(--text-accent);
+}
+
+.markdown-rendered em,
+.markdown-source-view.mod-cm6 .cm-em:not(.cm-formatting) {
+    color: var(--italic-color);
+}
+
+// Tables, docs-style: compact 14px text, 8px cells with the first column
+// flush left, everything left-aligned, no outer or vertical borders or
+// stripes, just a header rule and faint row dividers
+body {
+    --table-border-width: 0;
+    --table-header-background: transparent;
+    --table-header-background-hover: transparent;
+    --table-row-background-hover: transparent;
+    --table-row-alt-background: transparent;
+    --table-row-alt-background-hover: transparent;
+    --table-text-size: 14px;
+    --table-header-size: 14px;
+    --table-header-weight: 600;
+    --table-header-color: var(--text-normal);
+    --table-line-height: 20px;
+    --slate-table-rule: color-mix(in srgb, var(--text-normal) 16%, transparent);
+    --slate-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
+}
+
+body .table-wrapper {
+    width: 100% !important;
+
+    .table-editor {
+        width: 100% !important;
+    }
+}
+
+.markdown-rendered table {
+    width: 100%;
+}
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .table-editor {
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+
+    th,
+    td {
+        border: 0;
+        border-bottom: 1px solid var(--slate-table-divider);
+        background: transparent;
+        padding: 8px;
+        line-height: 20px;
+
+        // Markdown column alignment (:---:, ---:) is ignored: all cells
+        // read left-aligned like the docs.
+        &,
+        &[align] {
+            text-align: start;
+        }
+
+        &:first-child {
+            padding-inline-start: 0;
+        }
+    }
+
+    th {
+        padding-top: 0;
+        border-bottom-color: var(--slate-table-rule);
+        color: var(--text-normal);
+        font-weight: 600;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    // Live preview wraps each cell's content in its own padded element
+    .table-cell-wrapper {
+        padding: 0;
+    }
+}
+
+// Callouts: docs-style rounded card with a faint border and tint of the
+// callout colour. --callout-color is a full colour, so tints use color-mix.
+body {
+    --callout-radius: 12px;
+    --callout-padding: 12px 16px;
+    --callout-border-width: 1px;
+    --callout-border-opacity: 0.3;
+    --callout-title-padding: 0;
+    --callout-content-padding: 0;
+}
+
+.callout {
+    background-color: color-mix(in oklch, var(--callout-color) 8%, transparent);
+
+    .callout-title {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .callout-title-inner {
+        font-weight: 500;
+    }
+
+    .callout-content {
+        margin-top: 6px;
+        font-size: 0.925em;
+        color: var(--text-normal);
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+// Neutral grey cards for general notes, like the docs' info callouts
+.callout:is([data-callout="note"], [data-callout="info"]) {
+    --callout-color: var(--text-muted);
+    background-color: color-mix(in oklch, var(--text-normal) 5%, transparent);
+
+    .callout-title {
+        color: var(--text-normal);
+    }
+}
+
+// Images
+body img {
+    border-radius: var(--image-radius);
+}
+
+// Blockquote
+.markdown-rendered blockquote {
+    border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+    color: var(--text-muted);
+}
+
+// Body text: a softer grey than --text-normal, like docs sites, so links,
+// headings and bold text stand out. Derived from the palette so it follows
+// the Matugen snippet too.
+body {
+    --slate-text-body: color-mix(in srgb, var(--text-normal) 80%, var(--background-primary));
+    --bold-color: var(--text-normal);
+    --inline-title-color: var(--text-normal);
+    --h1-color: var(--text-normal);
+    --h2-color: var(--text-normal);
+    --h3-color: var(--text-normal);
+    --h4-color: var(--text-normal);
+    --h5-color: var(--text-normal);
+    --h6-color: var(--text-normal);
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+    color: var(--slate-text-body);
+}

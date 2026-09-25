@@ -1,0 +1,20 @@
+// Collapsible properties (frontmatter) block.
+
+.metadata-container {
+    transition: all 0.2s linear;
+    margin-bottom: 28px;
+
+    &.is-collapsed {
+        height: 0;
+        padding: 0;
+    }
+
+    .metadata-properties-heading {
+        width: 100%;
+        cursor: pointer;
+
+        .metadata-properties-title {
+            opacity: 0;
+        }
+    }
+}

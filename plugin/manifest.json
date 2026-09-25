@@ -1,0 +1,9 @@
+{
+  "id": "slate-companion",
+  "name": "Slate Companion",
+  "version": "1.2.0",
+  "minAppVersion": "1.0.0",
+  "description": "Shows each note's folder name above its title when using the Slate theme.",
+  "author": "Baguma03",
+  "isDesktopOnly": false
+}

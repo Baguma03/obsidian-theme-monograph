@@ -1,0 +1,82 @@
+// Flat docs-nav tab strip for the root workspace.
+@use "mixins";
+
+body {
+    --tab-curve: 0;
+    --tab-radius: 0;
+    --tab-radius-active: 0;
+    --tab-background-active: transparent;
+    --tab-outline-width: 0;
+    --tab-divider-color: transparent;
+    --tab-text-color: var(--text-muted);
+    --tab-text-color-focused: var(--text-muted);
+    --tab-text-color-active: var(--text-normal);
+    --tab-text-color-focused-active: var(--text-normal);
+    --tab-text-color-focused-active-current: var(--text-normal);
+}
+
+.workspace-split.mod-root {
+    .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container {
+        @include mixins.auto-hide;
+
+        background: var(--background-primary);
+        border-bottom: 0;
+        padding: 0 8px;
+
+        .workspace-tab-header {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0 4px;
+            padding: 0;
+            color: var(--text-muted);
+
+            // Size tabs to their titles like a docs nav. Obsidian's size
+            // containment on the header would otherwise collapse it to 0.
+            container-type: normal;
+            flex: 0 1 auto;
+            width: auto;
+            max-width: 240px;
+
+            .workspace-tab-header-inner-title {
+                flex: 0 1 auto;
+                width: auto;
+            }
+
+            // Tab separators and curved corners only
+            &::before,
+            &::after {
+                display: none;
+            }
+
+            .workspace-tab-header-inner {
+                background: transparent;
+                border-radius: 0;
+                padding: 0 6px;
+
+                &::after {
+                    display: none;
+                }
+            }
+
+            &:hover {
+                background: transparent;
+                color: var(--text-normal);
+
+                .workspace-tab-header-inner {
+                    background: transparent;
+                }
+            }
+
+            &.is-active {
+                color: var(--text-normal);
+                box-shadow: inset 0 -2px 0 var(--interactive-accent);
+
+                .workspace-tab-header-inner-title {
+                    color: var(--text-normal);
+                }
+            }
+        }
+    }
+}

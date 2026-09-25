@@ -1,0 +1,90 @@
+// Auto-hide window chrome: hidden until hovered.
+@use "mixins";
+
+.titlebar .mod-right {
+    @include mixins.auto-hide;
+}
+
+.app-container {
+    .workspace-ribbon.mod-left {
+        @include mixins.auto-hide;
+    }
+
+    // Sidebars fade in as a whole, so their tab headers and nav buttons
+    // appear as soon as the sidebar is hovered.
+    .mod-left-split {
+        @include mixins.auto-hide;
+    }
+
+    .mod-right-split {
+        @include mixins.auto-hide;
+
+        .workspace-tab-container {
+            padding-top: 24px;
+        }
+    }
+
+    .workspace-ribbon.mod-right {
+        @include mixins.auto-hide;
+    }
+
+    .mod-root .workspace-tab-container .view-header {
+        @include mixins.auto-hide;
+    }
+}
+
+// Docs-style breadcrumb next to the back/forward arrows:
+// Folder › Folder › **File**
+body {
+    --file-header-justify: flex-start;
+}
+
+.view-header-title-container {
+    padding-inline-start: 8px;
+}
+
+.view-header-title-parent {
+    color: var(--text-muted);
+
+    .view-header-breadcrumb-separator {
+        display: flex;
+        align-items: center;
+        align-self: center;
+        font-size: 0;
+        padding: 0 6px;
+        color: var(--text-faint);
+
+        &::before {
+            content: "";
+            display: block;
+            width: 14px;
+            height: 14px;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+    }
+}
+
+.view-header-title {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+// Sidebars, ribbon and title bar share the page background, so the
+// workspace reads as one surface.
+body {
+    --ribbon-background: var(--background-primary);
+    --ribbon-background-collapsed: var(--background-primary);
+    --tab-container-background: var(--background-primary);
+    --titlebar-background: var(--background-primary);
+    --titlebar-background-focused: var(--background-primary);
+}
+
+.workspace-ribbon,
+.workspace-split.mod-sidedock,
+.workspace-split.mod-sidedock .workspace-tab-header-container,
+.workspace-split.mod-sidedock .workspace-tab-container,
+.workspace-split.mod-sidedock .workspace-leaf-content,
+.workspace-sidedock-vault-profile {
+    background-color: var(--background-primary);
+}

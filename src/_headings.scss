@@ -1,0 +1,32 @@
+// Heading rhythm. H1/H2 are serif (see tokens); H2 gets a docs-style rule.
+
+.markdown-rendered {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-top: 1.6em;
+        margin-bottom: 0.6em;
+    }
+
+    h1 {
+        margin-top: 1.2em;
+    }
+
+    h2 {
+        border-bottom: 1px solid var(--background-modifier-border);
+        padding-bottom: 0.25em;
+    }
+
+    // Don't push the first heading away from the inline title.
+    .mod-header + div > :is(h1, h2, h3, h4, h5, h6) {
+        margin-top: 0.4em;
+    }
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding-bottom: 0.25em;
+}

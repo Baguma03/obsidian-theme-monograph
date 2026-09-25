@@ -1,0 +1,41 @@
+// PDF export: print backgrounds (callout tints, code chips) as on screen and
+// keep blocks and headings from splitting awkwardly across pages. Obsidian
+// renders the export inside a .print container.
+
+@media print {
+    body,
+    .print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .print .markdown-rendered,
+    .markdown-rendered {
+        pre,
+        table,
+        .callout,
+        blockquote,
+        img,
+        .math-block,
+        .mermaid,
+        .task-list-item {
+            break-inside: avoid;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            break-after: avoid;
+            break-inside: avoid;
+        }
+
+        p,
+        li {
+            orphans: 3;
+            widows: 3;
+        }
+    }
+}

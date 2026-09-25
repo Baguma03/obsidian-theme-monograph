@@ -1,0 +1,12 @@
+// Fade an element out until it is hovered. Only active while the body has
+// .slate-autohide, which the Slate Companion plugin toggles from its settings.
+@mixin auto-hide {
+    .slate-autohide & {
+        transition: opacity 0.3s linear;
+        opacity: 0;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+}

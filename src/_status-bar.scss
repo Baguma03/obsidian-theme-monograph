@@ -1,0 +1,24 @@
+// Dim status bar items until hovered (with auto-hide enabled).
+
+.slate-autohide .status-bar {
+    .plugin-backlink,
+    .plugin-properties,
+    .plugin-editor-status,
+    .plugin-word-count {
+        transition: opacity 0.3s linear;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    .plugin-backlink,
+    .plugin-properties {
+        opacity: 0;
+    }
+
+    .plugin-editor-status,
+    .plugin-word-count {
+        opacity: 0.3;
+    }
+}
