@@ -35,9 +35,10 @@ Obsidian's fixed light and dark shades. With the Matugen snippet enabled, the
 palette is blended toward the wallpaper, so the checkbox colours follow it; see
 [Colors & Matugen](colors-and-matugen.md#matugen-setup).
 
-Each icon is rendered as a `-webkit-mask-image` of the Lucide SVG (from
-`lucide-static`), painted in the task's colour via `--checkbox-color` /
-`--checkbox-color-hover`, at 75% size, centred. The `-` (Cancelled) character
+Each alternate checkbox drops the filled box: its background and border are
+transparent, and the checkbox's `::after` draws the Lucide SVG (from
+`lucide-static`) as a full-size `-webkit-mask-image` painted in the task's
+colour. The result is a coloured line icon, the same style as callout icons. The `-` (Cancelled) character
 also strikes through and fades the line's text (`--text-faint`,
 `text-decoration: line-through`) — the only character with a text-level style;
 the rest only change the checkbox itself.
