@@ -1,0 +1,37 @@
+# PDF export
+
+`src/_print.scss` applies inside Obsidian's `@media print` block, which is
+active for **Export to PDF**.
+
+## What carries over
+
+- Tinted backgrounds — callout tints, inline code chips, code block
+  backgrounds — print exactly as they render on screen, via
+  `-webkit-print-color-adjust: exact` / `print-color-adjust: exact` on
+  `body` and `.print` (Obsidian's export wraps the note in a `.print`
+  container). Without this, browsers drop background colours by default when
+  printing.
+- Layout stays intact across page breaks: code blocks, tables, callouts,
+  blockquotes, images, math blocks, Mermaid diagrams and task list items all
+  get `break-inside: avoid`, so they aren't split mid-block across a page
+  boundary.
+- Headings avoid breaking right after themselves or in their own middle
+  (`break-after: avoid; break-inside: avoid`), so a heading doesn't end up
+  alone at the bottom of a page.
+- Paragraphs and list items keep at least 3 lines together at the top or
+  bottom of a page (`orphans: 3; widows: 3`).
+
+## What differs from the live view
+
+- **Light mode.** PDF export always renders in light mode, regardless of
+  which appearance mode is active in the app.
+- **No folder label.** The eyebrow above the title comes from
+  `--slate-folder` and `.slate-has-folder`, which Slate Companion sets on the
+  *live* view container element (see [Slate Companion](slate-companion.md#folder-label)).
+  The export renders a static document without that plugin-applied state, so
+  the folder label doesn't appear.
+- **Note title.** The inline title only appears in the exported PDF if
+  **Include file name as title** is turned on for the export.
+
+---
+**Next:** [Development](development.md) · **See also:** [Typography & content](typography-and-content.md), [Slate Companion](slate-companion.md)

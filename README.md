@@ -1,28 +1,44 @@
-喜欢的话，给颗小星星 ⭐️ 鼓励一下吧 ~
+# Slate
 
-[📘 使用指南：一款简约的 Obsidian 主题](https://aituyaa.com/%E4%B8%80%E6%AC%BE%E7%AE%80%E7%BA%A6%E7%9A%84-obsidian-%E4%B8%BB%E9%A2%98/)
+A documentation-site theme for Obsidian. Features:
 
-A pure obsidian theme. like:
+- Wikipedia-style type: Libertinus Serif for H1, H2 and the note title, Inter for body text and the UI, and JetBrains Mono for code. All three are embedded, so the theme looks the same on any machine.
+- Neutral greys in light and dark mode. The accent colour comes from **Settings → Appearance → Accent color**, or from an optional Matugen wallpaper snippet.
+- Alternate checkboxes: `[/]`, `[-]`, `[>]`, `[<]`, `[?]`, `[!]`, `[*]`, `["]`, `[l]`, `[b]`, `[i]`, `[S]`, `[I]`, `[p]`, `[c]`, `[f]`, `[k]`, `[w]`, `[u]` and `[d]` each get their own icon and colour.
+- A flat tab strip. Tabs are sized to their titles, and the active tab is underlined.
+- Window chrome (ribbon, sidebars, tab strip, view header) can stay hidden until you hover over it, with a dimmed status bar, via the companion Slate Companion plugin.
+- Sidebars, ribbon and title bar share the page background.
+- PDF export prints backgrounds the same as on screen, and keeps code blocks, tables, callouts and headings from splitting across pages.
+- Optional wallpaper-based colours via [Matugen](https://github.com/InioX/matugen).
 
-**预览**
+Based on [Virgo](https://github.com/loveminimal/obsidian-theme-virgo) (MIT).
 
-![](assets/screenshot.png)
+## Documentation
 
-`> Light Mode`
+Full docs live in [`docs/`](docs/README.md):
 
-![](assets/screenshot-dark.png)
+- [Installation](docs/installation.md) — build, install the theme and the companion plugin
+- [Typography & content](docs/typography-and-content.md) — fonts, headings, links, tables, callouts
+- [Checkboxes](docs/checkboxes.md) — every alternate task character
+- [Interface](docs/interface.md) — tab strip, breadcrumb, hover-to-reveal chrome
+- [Colors & Matugen](docs/colors-and-matugen.md) — neutral palettes, the accent colour, wallpaper colours
+- [Slate Companion](docs/slate-companion.md) — the folder label and keyboard link hints
+- [PDF export](docs/pdf-export.md)
+- [Development](docs/development.md) — repo layout, SCSS partials, reloading, debugging
+- [Troubleshooting](docs/troubleshooting.md)
 
-`> Dark Mode`
+## Quick start
 
-**使用**
+```sh
+npm install
+npm run build   # or: npm run watch
 
-已合并到官方主题仓库，可以 Obsidian 的官方主题仓库（`Settings / Appearance / Themes > Manage`）直接搜索 `Virgo` 进行安装。
-
-当然，你也可以手动操作，如下：
-
+VAULT=~/path/to/vault
+mkdir -p "$VAULT/.obsidian/themes/Slate"
+ln -sfn "$PWD/manifest.json" "$VAULT/.obsidian/themes/Slate/manifest.json"
+ln -sfn "$PWD/theme.css"     "$VAULT/.obsidian/themes/Slate/theme.css"
 ```
-# 进行你的 Obsidian 仓库根目录中的 .obsidian
-git clone https://github.com/loveminimal/obsidian-theme-virgo.git themes/Virgo
-```
 
-之后在 Obsidian 设置中选择该主题即可。
+Then select **Slate** under **Settings → Appearance → Themes**. See
+[Installation](docs/installation.md) for the companion plugin and the Ctrl+;
+hotkey conflict.
