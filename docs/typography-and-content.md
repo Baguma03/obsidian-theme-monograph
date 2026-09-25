@@ -98,10 +98,19 @@ older `rgba(var(--callout-color-rgb), …)` pattern.
 colour: a grey tint mixed from `--text-normal` and a `--text-normal` title,
 so general-purpose notes read as quiet asides rather than colour-coded alerts.
 
+## Highlights
+
+`==highlighted text==` uses the same accent tint as tag pills
+(`--text-highlight-bg: var(--tag-background)`) and keeps the surrounding text
+colour.
+
 ## Blockquotes
 
-Blockquotes get a 3px left border in `--background-modifier-border` and muted
-(`--text-muted`) text.
+Blockquotes keep Obsidian's side bar and open with a quote-mark icon (“, the
+Lucide `quote` icon rotated) in the accent colour, the way an icon opens a
+callout. The quoted text sits beside it in `--text-muted`. In live preview,
+where each quoted line renders separately, the icon appears inline at the start
+of each quote's first line.
 
 ## Images
 

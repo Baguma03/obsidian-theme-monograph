@@ -187,6 +187,17 @@ body {
 }
 
 body {
+  --text-highlight-bg: var(--tag-background);
+}
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight {
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+body {
   --code-border-width: 0;
   --code-border-color: transparent;
 }
@@ -348,9 +359,50 @@ body img {
   border-radius: var(--image-radius);
 }
 
+body {
+  --slate-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
+}
+
+body {
+  --slate-quote-icon-gap: 15px;
+  --slate-quote-text-inset: calc(var(--slate-quote-icon-gap) + 1.7em);
+}
+
 .markdown-rendered blockquote {
-  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  position: relative;
+  padding-inline-start: calc(var(--slate-quote-text-inset) - var(--blockquote-border-thickness));
   color: var(--text-muted);
+}
+.markdown-rendered blockquote::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--slate-quote-icon-gap) - 5px);
+  width: 1.1em;
+  height: 1.1em;
+  background-color: var(--text-accent);
+  opacity: 0.8;
+  transform: rotate(180deg);
+  -webkit-mask: var(--slate-quote-icon) center/contain no-repeat;
+  top: 0.25em;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  padding-inline-start: var(--slate-quote-text-inset) !important;
+  text-indent: -1em !important;
+  color: var(--text-muted);
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--slate-quote-icon-gap) - 5px);
+  width: 1.1em;
+  height: 1.1em;
+  background-color: var(--text-accent);
+  opacity: 0.8;
+  transform: rotate(180deg);
+  -webkit-mask: var(--slate-quote-icon) center/contain no-repeat;
+  left: calc(var(--blockquote-border-thickness) + var(--slate-quote-icon-gap) - 5px);
+  top: 0.35em;
 }
 
 body {

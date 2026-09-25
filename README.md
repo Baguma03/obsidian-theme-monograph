@@ -4,6 +4,8 @@ A documentation-site theme for Obsidian.
 
 ![Slate with the interface hidden until hovered](assets/slate-focus.png)
 
+![Slate in light mode](assets/slate-light.png)
+
 | Neutral | Blue | Green | Warm |
 | --- | --- | --- | --- |
 | ![Neutral accent](assets/slate-neutral.png) | ![Blue accent from the wallpaper](assets/slate-blue.png) | ![Green accent from the wallpaper](assets/slate-green.png) | ![Warm accent from the wallpaper](assets/slate-warm.png) |
