@@ -30,6 +30,11 @@ that file is regenerated, not edited by hand.
 | `u` | Up | `trending-up` | `--color-green` | — |
 | `d` | Down | `trending-down` | `--color-red` | — |
 
+The colours are Obsidian's named palette variables. By default they are
+Obsidian's fixed light and dark shades. With the Matugen snippet enabled, the
+palette is blended toward the wallpaper, so the checkbox colours follow it; see
+[Colors & Matugen](colors-and-matugen.md#matugen-setup).
+
 Each icon is rendered as a `-webkit-mask-image` of the Lucide SVG (from
 `lucide-static`), painted in the task's colour via `--checkbox-color` /
 `--checkbox-color-hover`, at 75% size, centred. The `-` (Cancelled) character

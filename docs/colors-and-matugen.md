@@ -55,8 +55,12 @@ The same note with the accent taken from four different wallpapers:
 ## Matugen setup
 
 The template at `matugen/slate-matugen.css` renders a CSS snippet that
-overrides only colour variables (accent, surfaces, text, borders) for both
-`body.theme-light` and `body.theme-dark`.
+overrides only colour variables for both `body.theme-light` and
+`body.theme-dark`: the accent, surfaces, text and borders, plus Obsidian's
+named palette colours (`--color-red`, `--color-orange`, `--color-yellow`,
+`--color-green`, `--color-cyan`, `--color-blue`, `--color-purple`,
+`--color-pink` and their `-rgb` forms). The palette drives checkbox and
+callout colours, so those follow the wallpaper too.
 
 1. Symlink the template into Matugen's templates directory:
 
@@ -73,7 +77,27 @@ overrides only colour variables (accent, surfaces, text, borders) for both
    output_path = '<vault>/.obsidian/snippets/slate-matugen.css'
    ```
 
-3. Run Matugen against a wallpaper (e.g. `matugen image <wallpaper>`), then
+3. Add the palette hues as custom colours in the same file. `blend = true`
+   harmonises each hue toward the wallpaper's source colour, so red stays
+   recognisably red but matches the palette. The template reads them as
+   `{{colors.red.light.hex}}`, `{{colors.red.dark.hex}}` and so on:
+
+   ```toml
+   [config.custom_colors]
+   red = { color = "#fb464c", blend = true }
+   orange = { color = "#e9973f", blend = true }
+   yellow = { color = "#e0de71", blend = true }
+   green = { color = "#44cf6e", blend = true }
+   cyan = { color = "#53dfdd", blend = true }
+   blue = { color = "#027aff", blend = true }
+   purple = { color = "#a882ff", blend = true }
+   pink = { color = "#fa99cd", blend = true }
+   ```
+
+   The template requires these eight entries; without them Matugen cannot
+   fill the palette placeholders.
+
+4. Run Matugen against a wallpaper (e.g. `matugen image <wallpaper>`), then
    enable the **slate-matugen** snippet under **Settings → Appearance → CSS
    snippets**.
 
@@ -83,8 +107,8 @@ no reload or restart needed for colour updates once the snippet is enabled.
 ### Testing the template in isolation
 
 To render just this template without touching the rest of a Matugen config,
-point a temporary config file at only the `[templates.obsidian]` block and
-pass it with `-c`:
+create a temporary config containing the `[config.custom_colors]` table and
+only the `[templates.obsidian]` block, and pass it with `-c`:
 
 ```sh
 matugen -c <tmp.toml> --source-color-index 0 --mode dark --type scheme-tonal-spot image <wallpaper>

@@ -26,6 +26,25 @@ body.theme-light {
     --text-muted: {{colors.on_surface_variant.light.hex}};
     --text-faint: {{colors.outline.light.hex}};
     --code-background: {{colors.surface_container_low.light.hex}};
+
+    /* Palette: Obsidian's named colours, blended toward the wallpaper
+       (custom_colors in matugen config.toml). Checkboxes and callouts use these. */
+    --color-red: {{colors.red.light.hex}};
+    --color-red-rgb: {{colors.red.light.red}}, {{colors.red.light.green}}, {{colors.red.light.blue}};
+    --color-orange: {{colors.orange.light.hex}};
+    --color-orange-rgb: {{colors.orange.light.red}}, {{colors.orange.light.green}}, {{colors.orange.light.blue}};
+    --color-yellow: {{colors.yellow.light.hex}};
+    --color-yellow-rgb: {{colors.yellow.light.red}}, {{colors.yellow.light.green}}, {{colors.yellow.light.blue}};
+    --color-green: {{colors.green.light.hex}};
+    --color-green-rgb: {{colors.green.light.red}}, {{colors.green.light.green}}, {{colors.green.light.blue}};
+    --color-cyan: {{colors.cyan.light.hex}};
+    --color-cyan-rgb: {{colors.cyan.light.red}}, {{colors.cyan.light.green}}, {{colors.cyan.light.blue}};
+    --color-blue: {{colors.blue.light.hex}};
+    --color-blue-rgb: {{colors.blue.light.red}}, {{colors.blue.light.green}}, {{colors.blue.light.blue}};
+    --color-purple: {{colors.purple.light.hex}};
+    --color-purple-rgb: {{colors.purple.light.red}}, {{colors.purple.light.green}}, {{colors.purple.light.blue}};
+    --color-pink: {{colors.pink.light.hex}};
+    --color-pink-rgb: {{colors.pink.light.red}}, {{colors.pink.light.green}}, {{colors.pink.light.blue}};
 }
 
 body.theme-dark {
@@ -50,4 +69,23 @@ body.theme-dark {
     --text-muted: {{colors.on_surface_variant.dark.hex}};
     --text-faint: {{colors.outline.dark.hex}};
     --code-background: {{colors.surface_container_low.dark.hex}};
+
+    /* Palette: Obsidian's named colours, blended toward the wallpaper
+       (custom_colors in matugen config.toml). Checkboxes and callouts use these. */
+    --color-red: {{colors.red.dark.hex}};
+    --color-red-rgb: {{colors.red.dark.red}}, {{colors.red.dark.green}}, {{colors.red.dark.blue}};
+    --color-orange: {{colors.orange.dark.hex}};
+    --color-orange-rgb: {{colors.orange.dark.red}}, {{colors.orange.dark.green}}, {{colors.orange.dark.blue}};
+    --color-yellow: {{colors.yellow.dark.hex}};
+    --color-yellow-rgb: {{colors.yellow.dark.red}}, {{colors.yellow.dark.green}}, {{colors.yellow.dark.blue}};
+    --color-green: {{colors.green.dark.hex}};
+    --color-green-rgb: {{colors.green.dark.red}}, {{colors.green.dark.green}}, {{colors.green.dark.blue}};
+    --color-cyan: {{colors.cyan.dark.hex}};
+    --color-cyan-rgb: {{colors.cyan.dark.red}}, {{colors.cyan.dark.green}}, {{colors.cyan.dark.blue}};
+    --color-blue: {{colors.blue.dark.hex}};
+    --color-blue-rgb: {{colors.blue.dark.red}}, {{colors.blue.dark.green}}, {{colors.blue.dark.blue}};
+    --color-purple: {{colors.purple.dark.hex}};
+    --color-purple-rgb: {{colors.purple.dark.red}}, {{colors.purple.dark.green}}, {{colors.purple.dark.blue}};
+    --color-pink: {{colors.pink.dark.hex}};
+    --color-pink-rgb: {{colors.pink.dark.red}}, {{colors.pink.dark.green}}, {{colors.pink.dark.blue}};
 }
