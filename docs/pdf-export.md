@@ -26,12 +26,13 @@ active for **Export to PDF**.
 - **Light mode.** PDF export always renders in light mode, regardless of
   which appearance mode is active in the app.
 - **No folder label.** The eyebrow above the title comes from
-  `--slate-folder` and `.slate-has-folder`, which Slate Companion sets on the
-  *live* view container element (see [Slate Companion](slate-companion.md#folder-label)).
+  `--monograph-folder` and `.monograph-has-folder`, which Monograph Companion
+  sets on the *live* view container element (see
+  [Monograph Companion](monograph-companion.md#folder-label)).
   The export renders a static document without that plugin-applied state, so
   the folder label doesn't appear.
 - **Note title.** The inline title only appears in the exported PDF if
   **Include file name as title** is turned on for the export.
 
 ---
-**Next:** [Development](development.md) · **See also:** [Typography & content](typography-and-content.md), [Slate Companion](slate-companion.md)
+**Next:** [Development](development.md) · **See also:** [Typography & content](typography-and-content.md), [Monograph Companion](monograph-companion.md)

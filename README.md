@@ -1,14 +1,14 @@
-# Slate
+# Monograph
 
 A documentation-site theme for Obsidian.
 
-![Slate with the interface hidden until hovered](assets/slate-focus.png)
+![Monograph with the interface hidden until hovered](assets/monograph-focus.png)
 
-![Slate in light mode](assets/slate-light.png)
+![Monograph in light mode](assets/monograph-light.png)
 
 | Neutral | Blue | Green | Warm |
 | --- | --- | --- | --- |
-| ![Neutral accent](assets/slate-neutral.png) | ![Blue accent from the wallpaper](assets/slate-blue.png) | ![Green accent from the wallpaper](assets/slate-green.png) | ![Warm accent from the wallpaper](assets/slate-warm.png) |
+| ![Neutral accent](assets/monograph-neutral.png) | ![Blue accent from the wallpaper](assets/monograph-blue.png) | ![Green accent from the wallpaper](assets/monograph-green.png) | ![Warm accent from the wallpaper](assets/monograph-warm.png) |
 
 The blue, green and warm variants take their accent from the wallpaper through [Matugen](docs/colors-and-matugen.md).
 
@@ -18,7 +18,7 @@ The blue, green and warm variants take their accent from the wallpaper through [
 - Neutral greys in light and dark mode. The accent colour comes from **Settings → Appearance → Accent color**, or from an optional Matugen wallpaper snippet.
 - Alternate checkboxes: `[/]`, `[-]`, `[>]`, `[<]`, `[?]`, `[!]`, `[*]`, `["]`, `[l]`, `[b]`, `[i]`, `[S]`, `[I]`, `[p]`, `[c]`, `[f]`, `[k]`, `[w]`, `[u]` and `[d]` each get their own icon and colour.
 - A flat tab strip. Tabs are sized to their titles, and the active tab is underlined.
-- Window chrome (ribbon, sidebars, tab strip, view header) can stay hidden until you hover over it, with a dimmed status bar, via the companion Slate Companion plugin.
+- Window chrome (ribbon, sidebars, tab strip, view header) can stay hidden until you hover over it, with a dimmed status bar, via the optional [Monograph Companion](https://github.com/Baguma03/obsidian-monograph-companion) plugin.
 - Sidebars, ribbon and title bar share the page background.
 - PDF export prints backgrounds the same as on screen, and keeps code blocks, tables, callouts and headings from splitting across pages.
 - Optional wallpaper-based colours via [Matugen](https://github.com/InioX/matugen).
@@ -29,28 +29,33 @@ Based on [Virgo](https://github.com/loveminimal/obsidian-theme-virgo) (MIT).
 
 Full docs live in [`docs/`](docs/README.md):
 
-- [Installation](docs/installation.md) — build, install the theme and the companion plugin
+- [Installation](docs/installation.md) — install the theme, build it from source, add the optional plugin
 - [Typography & content](docs/typography-and-content.md) — fonts, headings, links, tables, callouts
 - [Checkboxes](docs/checkboxes.md) — every alternate task character
 - [Interface](docs/interface.md) — tab strip, breadcrumb, hover-to-reveal chrome
 - [Colors & Matugen](docs/colors-and-matugen.md) — neutral palettes, the accent colour, wallpaper colours
-- [Slate Companion](docs/slate-companion.md) — the folder label and keyboard link hints
+- [Monograph Companion](docs/monograph-companion.md) — the optional plugin: folder label, hide-until-hovered chrome, keyboard link hints
 - [PDF export](docs/pdf-export.md)
-- [Development](docs/development.md) — repo layout, SCSS partials, reloading, debugging
+- [Development](docs/development.md) — repo layout, SCSS partials, reloading, debugging, releasing
 - [Troubleshooting](docs/troubleshooting.md)
 
-## Quick start
+## Install
 
-```sh
-npm install
-npm run build   # or: npm run watch
+In Obsidian, go to **Settings → Appearance → Themes → Manage**, search for
+**Monograph** and select **Install and use**. To build from source instead, see
+[Installation](docs/installation.md).
 
-VAULT=~/path/to/vault
-mkdir -p "$VAULT/.obsidian/themes/Slate"
-ln -sfn "$PWD/manifest.json" "$VAULT/.obsidian/themes/Slate/manifest.json"
-ln -sfn "$PWD/theme.css"     "$VAULT/.obsidian/themes/Slate/theme.css"
-```
+## Monograph Companion (optional)
 
-Then select **Slate** under **Settings → Appearance → Themes**. See
-[Installation](docs/installation.md) for the companion plugin and the Ctrl+;
-hotkey conflict.
+The theme is complete on its own. The optional
+[Monograph Companion](https://github.com/Baguma03/obsidian-monograph-companion)
+plugin, installed from **Settings → Community plugins**, adds three extras the
+theme styles when present:
+
+- a folder label above each note's title,
+- hide-until-hovered window chrome with a dimmed status bar,
+- keyboard link hints, on a hotkey you assign under **Settings → Hotkeys**.
+
+Without it, the chrome and status bar stay fully visible and no folder label is
+shown; everything else looks the same. See
+[Monograph Companion](docs/monograph-companion.md).

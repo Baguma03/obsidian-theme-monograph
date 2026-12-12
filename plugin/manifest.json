@@ -1,9 +1,0 @@
-{
-  "id": "slate-companion",
-  "name": "Slate Companion",
-  "version": "1.2.0",
-  "minAppVersion": "1.0.0",
-  "description": "Companion to the Slate theme: shows each note's folder above its title, adds keyboard link hints, and toggles hover-to-reveal chrome.",
-  "author": "Baguma03",
-  "isDesktopOnly": false
-}

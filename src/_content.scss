@@ -2,33 +2,33 @@
 
 // Code blocks: page background, faint hairline border, generous radius
 body {
-    --slate-code-block-border: color-mix(in srgb, var(--text-normal) 10%, transparent);
-    --slate-code-block-radius: 12px;
+    --monograph-code-block-border: color-mix(in srgb, var(--text-normal) 10%, transparent);
+    --monograph-code-block-radius: 12px;
 }
 
 .markdown-rendered pre {
     background-color: transparent;
-    border: 1px solid var(--slate-code-block-border);
-    border-radius: var(--slate-code-block-radius);
+    border: 1px solid var(--monograph-code-block-border);
+    border-radius: var(--monograph-code-block-radius);
     padding: 14px 16px;
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock {
     background-color: transparent;
-    border-left: 1px solid var(--slate-code-block-border);
-    border-right: 1px solid var(--slate-code-block-border);
+    border-left: 1px solid var(--monograph-code-block-border);
+    border-right: 1px solid var(--monograph-code-block-border);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
-    border-top: 1px solid var(--slate-code-block-border);
-    border-top-left-radius: var(--slate-code-block-radius);
-    border-top-right-radius: var(--slate-code-block-radius);
+    border-top: 1px solid var(--monograph-code-block-border);
+    border-top-left-radius: var(--monograph-code-block-radius);
+    border-top-right-radius: var(--monograph-code-block-radius);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
-    border-bottom: 1px solid var(--slate-code-block-border);
-    border-bottom-left-radius: var(--slate-code-block-radius);
-    border-bottom-right-radius: var(--slate-code-block-radius);
+    border-bottom: 1px solid var(--monograph-code-block-border);
+    border-bottom-left-radius: var(--monograph-code-block-radius);
+    border-bottom-right-radius: var(--monograph-code-block-radius);
 }
 
 // Live preview's language label and copy button stay quiet like the docs
@@ -114,8 +114,8 @@ body {
     --table-header-weight: 600;
     --table-header-color: var(--text-normal);
     --table-line-height: 20px;
-    --slate-table-rule: color-mix(in srgb, var(--text-normal) 16%, transparent);
-    --slate-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
+    --monograph-table-rule: color-mix(in srgb, var(--text-normal) 16%, transparent);
+    --monograph-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
 }
 
 body .table-wrapper {
@@ -139,7 +139,7 @@ body .table-wrapper {
     th,
     td {
         border: 0;
-        border-bottom: 1px solid var(--slate-table-divider);
+        border-bottom: 1px solid var(--monograph-table-divider);
         background: transparent;
         padding: 8px;
         line-height: 20px;
@@ -158,7 +158,7 @@ body .table-wrapper {
 
     th {
         padding-top: 0;
-        border-bottom-color: var(--slate-table-rule);
+        border-bottom-color: var(--monograph-table-rule);
         color: var(--text-normal);
         font-weight: 600;
     }
@@ -230,32 +230,32 @@ body img {
 // Blockquote: the side bar plus an opening quote-mark icon in the accent
 // colour, like a callout's icon, with the quoted text beside it
 body {
-    --slate-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
+    --monograph-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
 }
 
 @mixin quote-icon {
     content: "";
     position: absolute;
-    left: calc(var(--slate-quote-icon-gap) - 5px);
+    left: calc(var(--monograph-quote-icon-gap) - 5px);
     width: 1.1em;
     height: 1.1em;
     background-color: var(--text-accent);
     opacity: 0.8;
     // Lucide's quote icon is a closing mark (”); rotated it reads as “
     transform: rotate(180deg);
-    -webkit-mask: var(--slate-quote-icon) center / contain no-repeat;
+    -webkit-mask: var(--monograph-quote-icon) center / contain no-repeat;
 }
 
 body {
     // Space between the bar and the icon, and where the quoted text starts
-    --slate-quote-icon-gap: 15px;
-    --slate-quote-text-inset: calc(var(--slate-quote-icon-gap) + 1.7em);
+    --monograph-quote-icon-gap: 15px;
+    --monograph-quote-text-inset: calc(var(--monograph-quote-icon-gap) + 1.7em);
 }
 
 .markdown-rendered blockquote {
     position: relative;
     font-size: 14px;
-    padding-inline-start: calc(var(--slate-quote-text-inset) - var(--blockquote-border-thickness));
+    padding-inline-start: calc(var(--monograph-quote-text-inset) - var(--blockquote-border-thickness));
     color: var(--text-muted);
 
     &::before {
@@ -271,13 +271,13 @@ body {
 // every line; the icon goes on the first line of each quote.
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
     font-size: 14px;
-    padding-inline-start: var(--slate-quote-text-inset) !important;
+    padding-inline-start: var(--monograph-quote-text-inset) !important;
     text-indent: -1em !important;
     color: var(--text-muted);
 
     &:not(.HyperMD-quote + .HyperMD-quote)::after {
         @include quote-icon;
-        left: calc(var(--blockquote-border-thickness) + var(--slate-quote-icon-gap) - 5px);
+        left: calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px);
         top: 0.35em;
     }
 }
@@ -286,7 +286,7 @@ body {
 // headings and bold text stand out. Derived from the palette so it follows
 // the Matugen snippet too.
 body {
-    --slate-text-body: color-mix(in srgb, var(--text-normal) 80%, var(--background-primary));
+    --monograph-text-body: color-mix(in srgb, var(--text-normal) 80%, var(--background-primary));
     --bold-color: var(--text-normal);
     --inline-title-color: var(--text-normal);
     --h1-color: var(--text-normal);
@@ -299,5 +299,5 @@ body {
 
 .markdown-rendered,
 .markdown-source-view.mod-cm6 .cm-content {
-    color: var(--slate-text-body);
+    color: var(--monograph-text-body);
 }

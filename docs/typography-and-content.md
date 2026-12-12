@@ -8,9 +8,9 @@ the same on any machine with no network fetch and no missing glyphs:
 
 | Typeface | Used for | CSS family |
 | --- | --- | --- |
-| Libertinus Serif | H1, H2, and the inline title | `Slate Serif` |
-| Inter (variable) | Body text and the UI | `Slate Inter` |
-| JetBrains Mono (variable) | Code | `Slate Mono` |
+| Libertinus Serif | H1, H2, and the inline title | `Monograph Serif` |
+| Inter (variable) | Body text and the UI | `Monograph Inter` |
+| JetBrains Mono (variable) | Code | `Monograph Mono` |
 
 H3–H6 use the UI sans font rather than the serif, so the serif is reserved for
 the note title and its two top-level sections.
@@ -35,15 +35,16 @@ the first heading under the inline title doesn't get an extra gap.
 
 ## Note title and folder label
 
-The inline title sits at the top of the note. When Slate Companion is enabled
-and the note isn't in the vault root, a small uppercase label showing the
-parent folder name is inserted above it — see [Slate Companion](slate-companion.md)
+The inline title sits at the top of the note. When the optional Monograph
+Companion plugin is enabled and the note isn't in the vault root, a small
+uppercase label showing the parent folder name is inserted above it — see
+[Monograph Companion](monograph-companion.md)
 and [Colors & Matugen](colors-and-matugen.md#where-the-accent-appears) for how
 it's coloured.
 
 ## Body text colour
 
-Paragraph text uses `--slate-text-body`, a grey mixed from `--text-normal` and
+Paragraph text uses `--monograph-text-body`, a grey mixed from `--text-normal` and
 the page background (`color-mix(in srgb, var(--text-normal) 80%, var(--background-primary))`,
 `src/_content.scss`). This softens ordinary prose so that links, **bold text**
 and headings — which stay at full `--text-normal` — read as more prominent,
@@ -80,7 +81,7 @@ Tables use compact, docs-like metrics from `src/_content.scss`:
 
 - 14px text, 20px line height, 8px cell padding
 - No outer or vertical borders, no row stripes — just a header rule
-  (`--slate-table-rule`) and faint row dividers (`--slate-table-divider`)
+  (`--monograph-table-rule`) and faint row dividers (`--monograph-table-divider`)
 - The first column's cells are flush left (no inline-start padding)
 - Every cell is left-aligned, **including columns Markdown marks as centered
   or right-aligned** (`:---:`, `---:`) — `text-align: start` is applied to

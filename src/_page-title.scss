@@ -1,6 +1,6 @@
 // Docs-style page header: the note's folder as a small accent "eyebrow"
-// above the inline title. The folder name comes from the Slate Companion
-// plugin, which sets --slate-folder and .slate-has-folder on the view.
+// above the inline title. The folder name comes from the Monograph Companion
+// plugin, which sets --monograph-folder and .monograph-has-folder on the view.
 // The eyebrow is a ::before on the (non-editable) container that holds the
 // inline title, so the contenteditable title itself is left untouched.
 
@@ -8,10 +8,10 @@ body {
     --inline-title-margin-bottom: 0.3em;
 }
 
-.show-inline-title .slate-has-folder {
+.show-inline-title .monograph-has-folder {
     .markdown-source-view .cm-sizer::before,
     .markdown-reading-view .markdown-preview-sizer > .mod-header::before {
-        content: var(--slate-folder);
+        content: var(--monograph-folder);
         display: block;
         margin-bottom: 0.35rem;
         font-family: var(--font-interface);

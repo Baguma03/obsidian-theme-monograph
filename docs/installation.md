@@ -1,11 +1,16 @@
 # Installation
 
-## Prerequisites
+## Install from Obsidian
 
-- Node.js and npm (for building the theme from source)
+Go to **Settings → Appearance → Themes → Manage**, search for **Monograph**,
+then select **Install and use**.
+
+## Build from source
+
+Prerequisites:
+
+- Node.js and npm
 - An Obsidian vault, referred to below as `<vault>`
-
-## Build
 
 ```sh
 npm install
@@ -19,58 +24,47 @@ npm run watch   # or: recompiles on every change
 `npm run build` (or `watch`) compiles `src/theme.scss`, which pulls in every
 partial including those two, into `theme.css` — the file Obsidian actually loads.
 
-## Install the theme
+### Install the built theme
 
 Symlink the manifest and the compiled CSS into the vault so `node_modules` and
 `.git` stay out of `.obsidian`:
 
 ```sh
-mkdir -p "<vault>/.obsidian/themes/Slate"
-ln -sfn "$PWD/manifest.json" "<vault>/.obsidian/themes/Slate/manifest.json"
-ln -sfn "$PWD/theme.css"     "<vault>/.obsidian/themes/Slate/theme.css"
+mkdir -p "<vault>/.obsidian/themes/Monograph"
+ln -sfn "$PWD/manifest.json" "<vault>/.obsidian/themes/Monograph/manifest.json"
+ln -sfn "$PWD/theme.css"     "<vault>/.obsidian/themes/Monograph/theme.css"
 ```
 
-Then, in Obsidian, go to **Settings → Appearance → Themes** and select **Slate**.
+Then, in Obsidian, go to **Settings → Appearance → Themes** and select **Monograph**.
 
-## Install Slate Companion
+## Optional: Monograph Companion
 
-The companion plugin provides the per-note folder label and the link-hint
-keyboard navigation described in [Slate Companion](slate-companion.md). Symlink
-its three files into the vault's plugin folder:
+The theme is complete on its own. The optional
+[Monograph Companion](https://github.com/Baguma03/obsidian-monograph-companion)
+plugin adds the per-note folder label, hide-until-hovered chrome and keyboard
+link hints. Install it from **Settings → Community plugins → Browse** by
+searching for **Monograph Companion**, or manually from its repository. See
+[Monograph Companion](monograph-companion.md) for what each feature needs and
+how to install it by hand.
 
-```sh
-mkdir -p "<vault>/.obsidian/plugins/slate-companion"
-ln -sfn "$PWD/plugin/main.js"       "<vault>/.obsidian/plugins/slate-companion/main.js"
-ln -sfn "$PWD/plugin/manifest.json" "<vault>/.obsidian/plugins/slate-companion/manifest.json"
-ln -sfn "$PWD/plugin/styles.css"    "<vault>/.obsidian/plugins/slate-companion/styles.css"
-```
+## Assigning a hotkey to Show link hints
 
-In Obsidian:
+Monograph Companion's **Show link hints** command has no default hotkey.
+Assign one under **Settings → Hotkeys** by searching for **Show link hints**.
 
-1. **Settings → Community plugins** → turn off **Restricted mode**.
-2. Find **Slate Companion** in the installed plugins list and enable it.
-
-The plugin is plain JavaScript with no build step, so nothing needs compiling.
-
-## The Ctrl+; hotkey conflict
-
-Slate Companion's **Show link hints** command defaults to **Ctrl+;** (**Cmd+;**
-on macOS). Obsidian's built-in **Add file property** command
-(`markdown:add-metadata-property`) also defaults to **Mod+;**, and it wins the
-conflict, so Ctrl+; opens the property adder instead of the link hints.
-
-Fix it under **Settings → Hotkeys** by clearing the binding on **Add file
-property** (and, if needed, assigning Ctrl+; to **Show link hints**), or edit
-the vault's `.obsidian/hotkeys.json` directly:
+To use **Ctrl+;** (**Cmd+;** on macOS), first clear the binding on Obsidian's
+built-in **Add file property** command (`markdown:add-metadata-property`),
+which also uses **Mod+;** and otherwise takes precedence. Both can be set
+directly in the vault's `.obsidian/hotkeys.json`:
 
 ```json
 {
   "markdown:add-metadata-property": [],
-  "slate-companion:show-link-hints": [{ "modifiers": ["Mod"], "key": ";" }]
+  "monograph-companion:show-link-hints": [{ "modifiers": ["Mod"], "key": ";" }]
 }
 ```
 
 See [Troubleshooting](troubleshooting.md) for other hotkey and reload issues.
 
 ---
-**Next:** [Typography & content](typography-and-content.md) · **See also:** [Slate Companion](slate-companion.md), [Troubleshooting](troubleshooting.md)
+**Next:** [Typography & content](typography-and-content.md) · **See also:** [Monograph Companion](monograph-companion.md), [Troubleshooting](troubleshooting.md)

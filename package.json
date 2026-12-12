@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "obsidian-theme-slate",
+  "name": "obsidian-theme-monograph",
   "type": "module",
   "scripts": {
     "fonts": "node scripts/build-fonts.mjs",

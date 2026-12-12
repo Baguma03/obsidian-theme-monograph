@@ -1,9 +1,9 @@
 // Design tokens: fonts, type scale, and neutral grey palettes.
 // Accent colour is intentionally left to Obsidian's accent setting.
 
-$font-sans: "Slate Inter", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$font-mono: "Slate Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-$font-serif: "Slate Serif", "Linux Libertine", Georgia, serif;
+$font-sans: "Monograph Inter", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: "Monograph Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-serif: "Monograph Serif", "Linux Libertine", Georgia, serif;
 
 body {
     --font-interface-theme: #{$font-sans};

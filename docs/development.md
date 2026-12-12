@@ -18,13 +18,13 @@
 | `src/_mixins.scss` | The shared `auto-hide` mixin |
 | `src/_fonts.scss` | Generated `@font-face` rules (base64-embedded fonts) |
 | `theme.css` | Compiled output; the file Obsidian actually loads |
-| `manifest.json` | Obsidian theme manifest |
-| `plugin/main.js` | Slate Companion plugin logic |
-| `plugin/manifest.json` | Plugin manifest |
-| `plugin/styles.css` | Plugin-owned styles (link hint overlay) |
+| `manifest.json` | Obsidian theme manifest; its `version` is the release version |
+| `screenshot.png` | 512×288 preview shown in Obsidian's community theme browser |
+| `assets/` | Screenshots used by the README and docs |
+| `.github/workflows/release.yml` | Publishes a GitHub release when a version tag is pushed |
 | `scripts/build-fonts.mjs` | Generates `src/_fonts.scss` |
 | `scripts/build-tasks.mjs` | Generates `src/_tasks.scss` |
-| `matugen/slate-matugen.css` | Matugen template for the colour snippet |
+| `matugen/monograph-matugen.css` | Matugen template for the colour snippet |
 | `docs/` | This documentation |
 
 ## SCSS partials
@@ -63,9 +63,8 @@ enough — Obsidian caches compiled theme CSS in `app.customCss.csscache` and
 will serve the cached copy again rather than re-reading `theme.css` from
 disk.
 
-**Plugin changes:** after editing `plugin/main.js`, either reload the app the
-same way, or toggle Slate Companion off and back on under **Settings →
-Community plugins**.
+The [Monograph Companion](monograph-companion.md) plugin lives in its own
+repository and has its own development setup.
 
 ## Debugging
 
@@ -80,15 +79,27 @@ be inspected and scripted like any Chromium page — e.g. by opening
 `chrome://inspect` in Chrome and connecting to the exposed target, or with any
 CDP client.
 
-## Testing plugin code
+## Releasing
 
-`plugin/main.js` is plain CommonJS with no build step — it's loaded by
-Obsidian as-is. Its pure, DOM-independent helper functions are exposed for
-testing outside Obsidian via `module.exports.__test`:
+Obsidian reads `manifest.json` from the repository's default branch and
+installs `theme.css` and `manifest.json` from the GitHub release whose tag
+matches its `version`.
 
-```js
-module.exports.__test = { makeLabels, dropNested, continuesLink };
-```
+1. Run `npm run build` so `theme.css` is up to date.
+2. Bump `version` in `manifest.json` (e.g. `1.2.0`) and commit it together
+   with the rebuilt `theme.css`.
+3. Push the commit to the default branch, then tag it with exactly the same
+   version, without a `v` prefix, and push the tag:
+
+   ```sh
+   git tag 1.2.0
+   git push origin 1.2.0
+   ```
+
+The `release` workflow (`.github/workflows/release.yml`) runs on every pushed
+tag. It fails if the tag doesn't equal the `version` in `manifest.json`;
+otherwise it creates a GitHub release for the tag with `theme.css` and
+`manifest.json` attached.
 
 ---
 **Next:** [Troubleshooting](troubleshooting.md) · **See also:** [Checkboxes](checkboxes.md), [Installation](installation.md)

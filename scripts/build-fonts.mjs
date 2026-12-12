@@ -87,31 +87,31 @@ function buildFace({ cssFamily, pkgName, candidates, weightOverride }) {
 
 const FONT_FACES = [
   {
-    cssFamily: "Slate Inter",
+    cssFamily: "Monograph Inter",
     pkgName: "@fontsource-variable/inter",
     candidates: ["inter-latin-wght-normal.woff2"],
     weightOverride: "100 900",
   },
   {
-    cssFamily: "Slate Inter",
+    cssFamily: "Monograph Inter",
     pkgName: "@fontsource-variable/inter",
     candidates: ["inter-latin-wght-italic.woff2"],
     weightOverride: "100 900",
   },
   {
-    cssFamily: "Slate Mono",
+    cssFamily: "Monograph Mono",
     pkgName: "@fontsource-variable/jetbrains-mono",
     candidates: ["jetbrains-mono-latin-wght-normal.woff2"],
     weightOverride: "100 900",
   },
   {
-    cssFamily: "Slate Mono",
+    cssFamily: "Monograph Mono",
     pkgName: "@fontsource-variable/jetbrains-mono",
     candidates: ["jetbrains-mono-latin-wght-italic.woff2"],
     weightOverride: "100 900",
   },
   {
-    cssFamily: "Slate Serif",
+    cssFamily: "Monograph Serif",
     pkgName: "@fontsource/libertinus-serif",
     // Prefer weight 600; fall back to 700 if the package ever drops 600.
     candidates: [

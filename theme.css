@@ -1,5 +1,5 @@
 @font-face {
-  font-family: "Slate Inter";
+  font-family: "Monograph Inter";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -7,7 +7,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Slate Inter";
+  font-family: "Monograph Inter";
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -15,7 +15,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Slate Mono";
+  font-family: "Monograph Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -23,7 +23,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Slate Mono";
+  font-family: "Monograph Mono";
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -31,7 +31,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Slate Serif";
+  font-family: "Monograph Serif";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -39,15 +39,15 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 body {
-  --font-interface-theme: Slate Inter, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
-  --font-text-theme: Slate Inter, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
-  --font-monospace-theme: Slate Mono, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --inline-title-font: Slate Serif, Linux Libertine, Georgia, serif;
+  --font-interface-theme: Monograph Inter, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-text-theme: Monograph Inter, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-monospace-theme: Monograph Mono, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --inline-title-font: Monograph Serif, Linux Libertine, Georgia, serif;
   --inline-title-size: 2em;
   --inline-title-weight: 600;
   --inline-title-line-height: 1.25;
-  --h1-font: Slate Serif, Linux Libertine, Georgia, serif;
-  --h2-font: Slate Serif, Linux Libertine, Georgia, serif;
+  --h1-font: Monograph Serif, Linux Libertine, Georgia, serif;
+  --h2-font: Monograph Serif, Linux Libertine, Georgia, serif;
   --h3-font: var(--font-text);
   --h4-font: var(--font-text);
   --h5-font: var(--font-text);
@@ -135,9 +135,9 @@ body {
   --inline-title-margin-bottom: 0.3em;
 }
 
-.show-inline-title .slate-has-folder .markdown-source-view .cm-sizer::before,
-.show-inline-title .slate-has-folder .markdown-reading-view .markdown-preview-sizer > .mod-header::before {
-  content: var(--slate-folder);
+.show-inline-title .monograph-has-folder .markdown-source-view .cm-sizer::before,
+.show-inline-title .monograph-has-folder .markdown-reading-view .markdown-preview-sizer > .mod-header::before {
+  content: var(--monograph-folder);
   display: block;
   margin-bottom: 0.35rem;
   font-family: var(--font-interface);
@@ -151,33 +151,33 @@ body {
 }
 
 body {
-  --slate-code-block-border: color-mix(in srgb, var(--text-normal) 10%, transparent);
-  --slate-code-block-radius: 12px;
+  --monograph-code-block-border: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  --monograph-code-block-radius: 12px;
 }
 
 .markdown-rendered pre {
   background-color: transparent;
-  border: 1px solid var(--slate-code-block-border);
-  border-radius: var(--slate-code-block-radius);
+  border: 1px solid var(--monograph-code-block-border);
+  border-radius: var(--monograph-code-block-radius);
   padding: 14px 16px;
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock {
   background-color: transparent;
-  border-left: 1px solid var(--slate-code-block-border);
-  border-right: 1px solid var(--slate-code-block-border);
+  border-left: 1px solid var(--monograph-code-block-border);
+  border-right: 1px solid var(--monograph-code-block-border);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
-  border-top: 1px solid var(--slate-code-block-border);
-  border-top-left-radius: var(--slate-code-block-radius);
-  border-top-right-radius: var(--slate-code-block-radius);
+  border-top: 1px solid var(--monograph-code-block-border);
+  border-top-left-radius: var(--monograph-code-block-radius);
+  border-top-right-radius: var(--monograph-code-block-radius);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
-  border-bottom: 1px solid var(--slate-code-block-border);
-  border-bottom-left-radius: var(--slate-code-block-radius);
-  border-bottom-right-radius: var(--slate-code-block-radius);
+  border-bottom: 1px solid var(--monograph-code-block-border);
+  border-bottom-left-radius: var(--monograph-code-block-radius);
+  border-bottom-right-radius: var(--monograph-code-block-radius);
 }
 
 .markdown-source-view.mod-cm6 .code-block-flair,
@@ -254,8 +254,8 @@ body {
   --table-header-weight: 600;
   --table-header-color: var(--text-normal);
   --table-line-height: 20px;
-  --slate-table-rule: color-mix(in srgb, var(--text-normal) 16%, transparent);
-  --slate-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  --monograph-table-rule: color-mix(in srgb, var(--text-normal) 16%, transparent);
+  --monograph-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
 }
 
 body .table-wrapper {
@@ -280,7 +280,7 @@ body .table-wrapper .table-editor {
 .markdown-source-view.mod-cm6 .table-editor th,
 .markdown-source-view.mod-cm6 .table-editor td {
   border: 0;
-  border-bottom: 1px solid var(--slate-table-divider);
+  border-bottom: 1px solid var(--monograph-table-divider);
   background: transparent;
   padding: 8px;
   line-height: 20px;
@@ -303,7 +303,7 @@ body .table-wrapper .table-editor {
 .markdown-rendered table th,
 .markdown-source-view.mod-cm6 .table-editor th {
   padding-top: 0;
-  border-bottom-color: var(--slate-table-rule);
+  border-bottom-color: var(--monograph-table-rule);
   color: var(--text-normal);
   font-weight: 600;
 }
@@ -361,55 +361,55 @@ body img {
 }
 
 body {
-  --slate-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
+  --monograph-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
 }
 
 body {
-  --slate-quote-icon-gap: 15px;
-  --slate-quote-text-inset: calc(var(--slate-quote-icon-gap) + 1.7em);
+  --monograph-quote-icon-gap: 15px;
+  --monograph-quote-text-inset: calc(var(--monograph-quote-icon-gap) + 1.7em);
 }
 
 .markdown-rendered blockquote {
   position: relative;
   font-size: 14px;
-  padding-inline-start: calc(var(--slate-quote-text-inset) - var(--blockquote-border-thickness));
+  padding-inline-start: calc(var(--monograph-quote-text-inset) - var(--blockquote-border-thickness));
   color: var(--text-muted);
 }
 .markdown-rendered blockquote::before {
   content: "";
   position: absolute;
-  left: calc(var(--slate-quote-icon-gap) - 5px);
+  left: calc(var(--monograph-quote-icon-gap) - 5px);
   width: 1.1em;
   height: 1.1em;
   background-color: var(--text-accent);
   opacity: 0.8;
   transform: rotate(180deg);
-  -webkit-mask: var(--slate-quote-icon) center/contain no-repeat;
+  -webkit-mask: var(--monograph-quote-icon) center/contain no-repeat;
   top: 0.25em;
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
   font-size: 14px;
-  padding-inline-start: var(--slate-quote-text-inset) !important;
+  padding-inline-start: var(--monograph-quote-text-inset) !important;
   text-indent: -1em !important;
   color: var(--text-muted);
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote)::after {
   content: "";
   position: absolute;
-  left: calc(var(--slate-quote-icon-gap) - 5px);
+  left: calc(var(--monograph-quote-icon-gap) - 5px);
   width: 1.1em;
   height: 1.1em;
   background-color: var(--text-accent);
   opacity: 0.8;
   transform: rotate(180deg);
-  -webkit-mask: var(--slate-quote-icon) center/contain no-repeat;
-  left: calc(var(--blockquote-border-thickness) + var(--slate-quote-icon-gap) - 5px);
+  -webkit-mask: var(--monograph-quote-icon) center/contain no-repeat;
+  left: calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px);
   top: 0.35em;
 }
 
 body {
-  --slate-text-body: color-mix(in srgb, var(--text-normal) 80%, var(--background-primary));
+  --monograph-text-body: color-mix(in srgb, var(--text-normal) 80%, var(--background-primary));
   --bold-color: var(--text-normal);
   --inline-title-color: var(--text-normal);
   --h1-color: var(--text-normal);
@@ -422,7 +422,7 @@ body {
 
 .markdown-rendered,
 .markdown-source-view.mod-cm6 .cm-content {
-  color: var(--slate-text-body);
+  color: var(--monograph-text-body);
 }
 
 body {
@@ -439,11 +439,11 @@ body {
   --tab-text-color-focused-active-current: var(--text-normal);
 }
 
-.slate-autohide .workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container {
+.monograph-autohide .workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container:hover {
+.monograph-autohide .workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container:hover {
   opacity: 1;
 }
 .workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked) .workspace-tab-header-container {
@@ -494,50 +494,50 @@ body {
   color: var(--text-normal);
 }
 
-.slate-autohide .titlebar .mod-right {
+.monograph-autohide .titlebar .mod-right {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .titlebar .mod-right:hover {
+.monograph-autohide .titlebar .mod-right:hover {
   opacity: 1;
 }
 
-.slate-autohide .app-container .workspace-ribbon.mod-left {
+.monograph-autohide .app-container .workspace-ribbon.mod-left {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .app-container .workspace-ribbon.mod-left:hover {
+.monograph-autohide .app-container .workspace-ribbon.mod-left:hover {
   opacity: 1;
 }
-.slate-autohide .app-container .mod-left-split {
+.monograph-autohide .app-container .mod-left-split {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .app-container .mod-left-split:hover {
+.monograph-autohide .app-container .mod-left-split:hover {
   opacity: 1;
 }
-.slate-autohide .app-container .mod-right-split {
+.monograph-autohide .app-container .mod-right-split {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .app-container .mod-right-split:hover {
+.monograph-autohide .app-container .mod-right-split:hover {
   opacity: 1;
 }
 .app-container .mod-right-split .workspace-tab-container {
   padding-top: 24px;
 }
-.slate-autohide .app-container .workspace-ribbon.mod-right {
+.monograph-autohide .app-container .workspace-ribbon.mod-right {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .app-container .workspace-ribbon.mod-right:hover {
+.monograph-autohide .app-container .workspace-ribbon.mod-right:hover {
   opacity: 1;
 }
-.slate-autohide .app-container .mod-root .workspace-tab-container .view-header {
+.monograph-autohide .app-container .mod-root .workspace-tab-container .view-header {
   transition: opacity 0.3s linear;
   opacity: 0;
 }
-.slate-autohide .app-container .mod-root .workspace-tab-container .view-header:hover {
+.monograph-autohide .app-container .mod-root .workspace-tab-container .view-header:hover {
   opacity: 1;
 }
 
@@ -591,24 +591,24 @@ body {
   background-color: var(--background-primary);
 }
 
-.slate-autohide .status-bar .plugin-backlink,
-.slate-autohide .status-bar .plugin-properties,
-.slate-autohide .status-bar .plugin-editor-status,
-.slate-autohide .status-bar .plugin-word-count {
+.monograph-autohide .status-bar .plugin-backlink,
+.monograph-autohide .status-bar .plugin-properties,
+.monograph-autohide .status-bar .plugin-editor-status,
+.monograph-autohide .status-bar .plugin-word-count {
   transition: opacity 0.3s linear;
 }
-.slate-autohide .status-bar .plugin-backlink:hover,
-.slate-autohide .status-bar .plugin-properties:hover,
-.slate-autohide .status-bar .plugin-editor-status:hover,
-.slate-autohide .status-bar .plugin-word-count:hover {
+.monograph-autohide .status-bar .plugin-backlink:hover,
+.monograph-autohide .status-bar .plugin-properties:hover,
+.monograph-autohide .status-bar .plugin-editor-status:hover,
+.monograph-autohide .status-bar .plugin-word-count:hover {
   opacity: 1;
 }
-.slate-autohide .status-bar .plugin-backlink,
-.slate-autohide .status-bar .plugin-properties {
+.monograph-autohide .status-bar .plugin-backlink,
+.monograph-autohide .status-bar .plugin-properties {
   opacity: 0;
 }
-.slate-autohide .status-bar .plugin-editor-status,
-.slate-autohide .status-bar .plugin-word-count {
+.monograph-autohide .status-bar .plugin-editor-status,
+.monograph-autohide .status-bar .plugin-word-count {
   opacity: 0.3;
 }
 

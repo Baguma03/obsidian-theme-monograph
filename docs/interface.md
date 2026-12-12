@@ -40,11 +40,11 @@ instead of visually separate panels.
 The ribbon, both sidebars, the tab header container, the view header and the
 title bar's right-hand controls all fade to `opacity: 0` and fade back in on
 `:hover` (the `auto-hide` mixin in `src/_mixins.scss`). This only happens
-while the document `<body>` carries the `slate-autohide` class:
+while the document `<body>` carries the `monograph-autohide` class:
 
 ```scss
 @mixin auto-hide {
-    .slate-autohide & {
+    .monograph-autohide & {
         transition: opacity 0.3s linear;
         opacity: 0;
         &:hover { opacity: 1; }
@@ -52,10 +52,11 @@ while the document `<body>` carries the `slate-autohide` class:
 }
 ```
 
-Slate Companion toggles that class from its **Hide interface until hovered**
-setting (on by default) — see [Slate Companion](slate-companion.md). **Without
-the plugin installed or enabled, `slate-autohide` is never added, so none of
-the `.slate-autohide &` rules ever match and the chrome stays fully visible at
+The optional Monograph Companion plugin toggles that class from its **Hide
+interface until hovered** setting (on by default) — see
+[Monograph Companion](monograph-companion.md). **Without the plugin installed
+or enabled, `monograph-autohide` is never added, so none of the
+`.monograph-autohide &` rules ever match and the chrome stays fully visible at
 all times.**
 
 ## Status bar dimming
@@ -73,4 +74,4 @@ With auto-hide active, status bar items dim independently of each other
 All four return to full opacity on hover.
 
 ---
-**Next:** [Colors & Matugen](colors-and-matugen.md) · **See also:** [Slate Companion](slate-companion.md), [Typography & content](typography-and-content.md)
+**Next:** [Colors & Matugen](colors-and-matugen.md) · **See also:** [Monograph Companion](monograph-companion.md), [Typography & content](typography-and-content.md)

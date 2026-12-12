@@ -21,11 +21,11 @@ variables (below).
 
 ## What defines the accent
 
-Slate never sets an accent colour itself. Two things can supply one:
+Monograph never sets an accent colour itself. Two things can supply one:
 
 - By default, **Settings → Appearance → Accent color** — Obsidian's own
   setting — applies, as it would with any theme.
-- If the `slate-matugen` CSS snippet is enabled, it overrides
+- If the `monograph-matugen` CSS snippet is enabled, it overrides
   `--interactive-accent`, `--text-accent`, `--color-accent` and related
   variables with wallpaper-derived colours, taking precedence over the
   Appearance setting for as long as it's enabled.
@@ -38,7 +38,7 @@ The same note with the accent taken from four different wallpapers:
 
 | Neutral | Blue | Green | Warm |
 | --- | --- | --- | --- |
-| ![Neutral accent](../assets/slate-neutral.png) | ![Blue accent](../assets/slate-blue.png) | ![Green accent](../assets/slate-green.png) | ![Warm accent](../assets/slate-warm.png) |
+| ![Neutral accent](../assets/monograph-neutral.png) | ![Blue accent](../assets/monograph-blue.png) | ![Green accent](../assets/monograph-green.png) | ![Warm accent](../assets/monograph-warm.png) |
 
 ## Where the accent appears
 
@@ -48,13 +48,13 @@ The same note with the accent taken from four different wallpapers:
 | Italic text | `src/_content.scss`, `--italic-color: var(--text-accent)` |
 | Link underline and hover colour | `src/_content.scss`, `text-decoration-color` and `--link-color-hover` |
 | Active tab underline | `src/_tabs.scss`, `box-shadow` using `--interactive-accent` |
-| `[x]` checkboxes | Obsidian's own default checked-checkbox colour, keyed to `--interactive-accent` — Slate does not override it |
+| `[x]` checkboxes | Obsidian's own default checked-checkbox colour, keyed to `--interactive-accent` — Monograph does not override it |
 | Selection colour | Obsidian's default `--text-selection`; the Matugen template supplies a tinted version when enabled |
-| Link hints | `plugin/styles.css`, hint badge background is `var(--interactive-accent)` |
+| Link hints (Monograph Companion) | The plugin's `styles.css`, hint badge background is `var(--interactive-accent)` |
 
 ## Matugen setup
 
-The template at `matugen/slate-matugen.css` renders a CSS snippet that
+The template at `matugen/monograph-matugen.css` renders a CSS snippet that
 overrides only colour variables for both `body.theme-light` and
 `body.theme-dark`: the accent, surfaces, text and borders, plus Obsidian's
 named palette colours (`--color-red`, `--color-orange`, `--color-yellow`,
@@ -66,15 +66,15 @@ callout colours, so those follow the wallpaper too.
 
    ```sh
    mkdir -p ~/.config/matugen/templates/obsidian
-   ln -sfn "$PWD/matugen/slate-matugen.css" ~/.config/matugen/templates/obsidian/slate-matugen.css
+   ln -sfn "$PWD/matugen/monograph-matugen.css" ~/.config/matugen/templates/obsidian/monograph-matugen.css
    ```
 
 2. Register it in `~/.config/matugen/config.toml`:
 
    ```toml
    [templates.obsidian]
-   input_path = '~/.config/matugen/templates/obsidian/slate-matugen.css'
-   output_path = '<vault>/.obsidian/snippets/slate-matugen.css'
+   input_path = '~/.config/matugen/templates/obsidian/monograph-matugen.css'
+   output_path = '<vault>/.obsidian/snippets/monograph-matugen.css'
    ```
 
 3. Add the palette hues as custom colours in the same file. `blend = true`
@@ -98,7 +98,7 @@ callout colours, so those follow the wallpaper too.
    fill the palette placeholders.
 
 4. Run Matugen against a wallpaper (e.g. `matugen image <wallpaper>`), then
-   enable the **slate-matugen** snippet under **Settings → Appearance → CSS
+   enable the **monograph-matugen** snippet under **Settings → Appearance → CSS
    snippets**.
 
 Obsidian reloads the snippet live whenever Matugen rewrites the output file —
@@ -128,4 +128,4 @@ Matugen snippet are both always present, waiting on whichever scheme
 Obsidian is currently in.
 
 ---
-**Next:** [Slate Companion](slate-companion.md) · **See also:** [Interface](interface.md), [Troubleshooting](troubleshooting.md)
+**Next:** [Monograph Companion](monograph-companion.md) · **See also:** [Interface](interface.md), [Troubleshooting](troubleshooting.md)
