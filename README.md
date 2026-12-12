@@ -2,7 +2,7 @@
 
 A documentation-site theme for Obsidian.
 
-![Monograph with a pink accent, light mode on the left and dark mode on the right](assets/monograph-light-dark.png)
+![Monograph with a blue accent, light mode at the upper left and dark mode at the lower right](assets/monograph-light-dark.png)
 
 | Dark | Light |
 | --- | --- |
