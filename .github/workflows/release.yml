@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Signing build provenance attestations for the release assets
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -22,11 +25,33 @@ jobs:
             exit 1
           fi
 
+      # The release notes are the annotated tag's message; checkout fetches the
+      # tag without its message, so it is fetched again here.
+      - name: Write release notes from the tag message
+        run: |
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::Tag $GITHUB_REF_NAME has no message; create it with git tag -a"
+            exit 1
+          fi
+
+      # Lets users verify with `gh attestation verify <file> --owner Baguma03`
+      # that each asset came from this repository's workflow
+      - name: Attest release assets
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            theme.css
+            manifest.json
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
+          body_path: release-notes.md
+          fail_on_unmatched_files: true
           files: |
             theme.css
             manifest.json
