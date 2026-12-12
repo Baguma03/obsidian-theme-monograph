@@ -59,5 +59,17 @@ is already running isn't picked up until Obsidian is restarted — see
 
 See [Colors & Matugen → Matugen setup](colors-and-matugen.md#matugen-setup).
 
+## Surfaces stay grey after choosing an accent colour
+
+1. The `monograph-matugen` CSS snippet is enabled — its colours take
+   precedence over the accent colour. Disable it to use the accent tint.
+2. Another CSS snippet or theme setting overrides `--background-primary`,
+   `--text-normal` or the other tinted variables on `.theme-dark` /
+   `.theme-light` or a more specific selector.
+3. The installed Obsidian version is too old: the tint needs CSS relative
+   colour syntax and `mod()`. Without them the neutral greys apply.
+
+See [Colors & Matugen → Accent-tinted surfaces](colors-and-matugen.md#accent-tinted-surfaces).
+
 ---
 **Next:** [Development](development.md) · **See also:** [Installation](installation.md), [Colors & Matugen](colors-and-matugen.md)

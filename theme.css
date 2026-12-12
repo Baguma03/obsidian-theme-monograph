@@ -106,6 +106,50 @@ body {
   --table-border-color: #e5e5e5;
 }
 
+@media screen {
+  @supports (color: oklch(from red l c h)) and (width: mod(1px, 1px)) {
+    .theme-dark:where([style*="--accent-h:"]) {
+      --background-primary: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.189 min(0.013, c * 0.2) h);
+      --background-primary-alt: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.224 min(0.013, c * 0.2) h);
+      --background-secondary: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.241 min(0.013, c * 0.2) h);
+      --background-secondary-alt: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.285 min(0.013, c * 0.2) h);
+      --background-modifier-border: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.397 min(0.017, c * 0.2) h);
+      --text-normal: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.913 min(0.013, c * 0.2) h);
+      --text-muted: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.827 min(0.017, c * 0.2) h);
+      --text-faint: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.656 min(0.017, c * 0.2) h);
+      --code-background: var(--background-primary-alt);
+      --table-border-color: var(--background-modifier-border);
+      --color-red: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(24 + clamp(-15, (mod(h - 24 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-orange: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(64 + clamp(-15, (mod(h - 64 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-yellow: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(108 + clamp(-15, (mod(h - 108 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-green: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(150 + clamp(-15, (mod(h - 150 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-cyan: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(194 + clamp(-15, (mod(h - 194 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-blue: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(258 + clamp(-15, (mod(h - 258 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-purple: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(295 + clamp(-15, (mod(h - 295 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-pink: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.83 clamp(0.03, c * 0.6, 0.09) calc(347 + clamp(-15, (mod(h - 347 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+    }
+    .theme-light:where([style*="--accent-h:"]) {
+      --background-primary: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.983 min(0.013, c * 0.2) h);
+      --background-primary-alt: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.966 min(0.013, c * 0.2) h);
+      --background-secondary: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.95 min(0.013, c * 0.2) h);
+      --background-secondary-alt: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.932 min(0.013, c * 0.2) h);
+      --background-modifier-border: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.827 min(0.017, c * 0.2) h);
+      --text-normal: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.224 min(0.013, c * 0.2) h);
+      --text-muted: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.397 min(0.017, c * 0.2) h);
+      --text-faint: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.568 min(0.017, c * 0.2) h);
+      --code-background: var(--background-primary-alt);
+      --table-border-color: var(--background-modifier-border);
+      --color-red: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(24 + clamp(-15, (mod(h - 24 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-orange: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(64 + clamp(-15, (mod(h - 64 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-yellow: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(108 + clamp(-15, (mod(h - 108 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-green: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(150 + clamp(-15, (mod(h - 150 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-cyan: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(194 + clamp(-15, (mod(h - 194 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-blue: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(258 + clamp(-15, (mod(h - 258 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-purple: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(295 + clamp(-15, (mod(h - 295 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+      --color-pink: oklch(from hsl(var(--accent-h) var(--accent-s) var(--accent-l)) 0.485 clamp(0.03, c * 0.6, 0.13) calc(347 + clamp(-15, (mod(h - 347 + 180, 360) - 180) / 2, 15) * min(1, c * 25)));
+    }
+  }
+}
 .markdown-rendered h1,
 .markdown-rendered h2,
 .markdown-rendered h3,

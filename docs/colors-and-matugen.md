@@ -3,8 +3,10 @@
 ## Neutral token palettes
 
 `src/_tokens.scss` defines the theme's neutral greys for each Obsidian colour
-scheme. These are the defaults; a Matugen snippet can override the same
-variables (below).
+scheme. They apply while **Settings → Appearance → Accent color** is left
+empty. Choosing an accent colour replaces them with
+[accent-tinted surfaces](#accent-tinted-surfaces), and a
+[Matugen snippet](#matugen-setup) can override the same variables.
 
 | Variable | Dark | Light |
 | --- | --- | --- |
@@ -30,7 +32,50 @@ Monograph never sets an accent colour itself. Two things can supply one:
   variables with wallpaper-derived colours, taking precedence over the
   Appearance setting for as long as it's enabled.
 
-Disabling the snippet returns control to Obsidian's Accent color setting.
+Disabling the snippet returns control to Obsidian's Accent color setting,
+which then also tints the surfaces (see
+[Accent-tinted surfaces](#accent-tinted-surfaces)).
+
+## Accent-tinted surfaces
+
+Choosing a colour under **Settings → Appearance → Accent color** tints the
+whole interface from it, without Matugen. `src/_accent-tint.scss` derives the
+same variables the Matugen template sets, approximating the Material 3
+tonal-spot scheme Matugen produces from a wallpaper:
+
+| Variables | Derived as |
+| --- | --- |
+| `--background-primary`, `--background-primary-alt`, `--background-secondary`, `--background-secondary-alt` | Surface tones of the accent's hue with a faint chroma |
+| `--background-modifier-border`, `--table-border-color` | Outline-variant tone of the accent's hue |
+| `--text-normal`, `--text-muted`, `--text-faint` | On-surface, on-surface-variant and outline tones of the accent's hue |
+| `--code-background` | Same as `--background-primary-alt` |
+| `--color-red`, `--color-orange`, `--color-yellow`, `--color-green`, `--color-cyan`, `--color-blue`, `--color-purple`, `--color-pink` | Obsidian's palette hues turned up to 15° toward the accent's hue, at a fixed lightness per mode |
+
+The accent variables themselves (`--interactive-accent`, `--text-accent` and
+so on) stay exactly as Obsidian derives them from the chosen colour.
+
+Behaviour:
+
+- **Empty setting:** the neutral greys and Obsidian's default palette apply.
+  Obsidian writes a chosen accent as inline `--accent-h`, `--accent-s` and
+  `--accent-l` properties on `body` and removes them when the setting is
+  cleared; the tint applies only while they are present, so choosing a colour
+  identical to Obsidian's default purple still tints the interface.
+- **Matugen takes precedence:** the `monograph-matugen` snippet sets the same
+  variables on `body.theme-light` / `body.theme-dark`, a more specific
+  selector than the tint's, so its wallpaper colours win while it is enabled.
+  Other snippets that set these variables on `.theme-dark`, `.theme-light` or
+  `body.theme-*` override the tint the same way.
+- **Grey accents** give grey surfaces: the surface chroma follows the
+  accent's chroma, and a near-grey accent leaves the palette hues unturned.
+- **PDF export** keeps white paper, the neutral greys and Obsidian's palette;
+  the tint is screen-only.
+- **Older Obsidian versions** whose Chromium lacks CSS relative colour syntax
+  or `mod()` keep the neutral greys.
+- **`-rgb` triplets** (`--color-red-rgb` and so on) keep Obsidian's values,
+  because CSS cannot turn a computed colour back into channel numbers.
+  Obsidian's own callouts and Monograph's checkboxes use the full
+  `--color-*` values, so they follow the tint.
 
 ## Examples
 

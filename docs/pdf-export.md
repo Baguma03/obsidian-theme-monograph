@@ -25,6 +25,11 @@ active for **Export to PDF**.
 
 - **Light mode.** PDF export always renders in light mode, regardless of
   which appearance mode is active in the app.
+- **Neutral colours.** [Accent-tinted surfaces](colors-and-matugen.md#accent-tinted-surfaces)
+  are screen-only, so the PDF uses white paper, the neutral greys and
+  Obsidian's default palette colours. The accent colour itself (links,
+  italics) still applies. An enabled Matugen snippet is not screen-only and
+  applies to the export as well.
 - **No folder label.** The eyebrow above the title comes from
   `--monograph-folder` and `.monograph-has-folder`, which Monograph Companion
   sets on the *live* view container element (see

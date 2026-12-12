@@ -1,0 +1,120 @@
+// Accent-tinted surfaces: when an accent colour is chosen under Settings →
+// Appearance → Accent color, surfaces, borders, text and Obsidian's named
+// palette colours are derived from it, approximating the Material 3
+// tonal-spot scheme that the Matugen template (matugen/monograph-matugen.css)
+// produces from a wallpaper. With the setting left empty, the neutral greys
+// from _tokens.scss and Obsidian's own palette apply unchanged.
+//
+// Detecting a chosen accent: Obsidian writes a chosen accent as inline custom
+// properties on body (`style="--accent-h: 210; --accent-s: 60%; --accent-l:
+// 50%"`) and removes them when the setting is cleared; its built-in default
+// accent lives in app.css instead. `[style*="--accent-h:"]` therefore matches
+// exactly when an accent is chosen, including one that equals the default.
+// The match happens on body itself, so every variable Obsidian derives on
+// body from these ones (tab, title bar, modal and callout colours, ...)
+// resolves against the tinted values. Popout windows copy body's inline
+// custom properties, so they match too.
+//
+// Precedence: `:where()` keeps the specificity at (0,1,0), equal to the
+// `.theme-dark` / `.theme-light` token rules, which this partial follows in
+// source order. The Matugen snippet targets `body.theme-dark` /
+// `body.theme-light` (0,1,1) and so overrides every value set here while it
+// is enabled; any other snippet using the same selectors does likewise.
+//
+// Fallbacks: browsers without relative colour syntax or mod() skip the
+// @supports block and keep the neutral greys. The block is screen-only, so
+// PDF export keeps white paper, neutral greys and Obsidian's palette.
+//
+// The `-rgb` triplet forms of the palette (`--color-red-rgb`, ...) keep
+// Obsidian's values: CSS cannot turn a computed colour back into separate
+// channel numbers.
+
+@use "sass:string";
+
+// The chosen accent in the form Obsidian supplies it: a bare hue number plus
+// percentage saturation and lightness.
+$accent: "hsl(var(--accent-h) var(--accent-s) var(--accent-l))";
+
+// A tonal-spot surface or text role: fixed OKLCH lightness (the role's M3
+// tone), the accent's hue, and a faint chroma proportional to the accent's
+// chroma, capped at $max-chroma. Neutral roles cap at 0.013 and neutral
+// variant roles (borders, muted and faint text) at 0.017, the OKLCH chroma of
+// M3's neutral (6) and neutral variant (8) palettes. A grey accent gives
+// grey surfaces.
+@function tone($lightness, $max-chroma) {
+    @return string.unquote("oklch(from #{$accent} #{$lightness} min(#{$max-chroma}, c * 0.2) h)");
+}
+
+// A palette colour harmonised toward the accent, as Matugen's `blend = true`
+// does: the base hue turns toward the accent's hue by half the difference,
+// at most 15°, and less for near-grey accents whose hue is unreliable.
+// Lightness is the M3 tone of a custom colour (80 in dark mode, 40 in light
+// mode); chroma follows the accent's chroma within [$min-chroma, $max-chroma].
+@function palette($hue, $lightness, $min-chroma, $max-chroma) {
+    $rotation: "clamp(-15, (mod(h - #{$hue} + 180, 360) - 180) / 2, 15) * min(1, c * 25)";
+    @return string.unquote("oklch(from #{$accent} #{$lightness} clamp(#{$min-chroma}, c * 0.6, #{$max-chroma}) calc(#{$hue} + #{$rotation}))");
+}
+
+// OKLCH hues of Obsidian's dark-mode palette, which the Matugen setup also
+// uses as its custom colours.
+$palette-hues: (
+    "red": 24,
+    "orange": 64,
+    "yellow": 108,
+    "green": 150,
+    "cyan": 194,
+    "blue": 258,
+    "purple": 295,
+    "pink": 347,
+);
+
+@mixin palette($lightness, $min-chroma, $max-chroma) {
+    @each $name, $hue in $palette-hues {
+        --color-#{$name}: #{palette($hue, $lightness, $min-chroma, $max-chroma)};
+    }
+}
+
+@media screen {
+    @supports #{"(color: oklch(from red l c h)) and (width: mod(1px, 1px))"} {
+        // Lightness per role follows the M3 tone the Matugen template maps it
+        // to: surface 6, surface_container_low 10, surface_container 12,
+        // surface_container_high 17, outline_variant 30, on_surface 90,
+        // on_surface_variant 80, outline 60.
+        .theme-dark:where([style*="--accent-h:"]) {
+            --background-primary: #{tone(0.189, 0.013)};
+            --background-primary-alt: #{tone(0.224, 0.013)};
+            --background-secondary: #{tone(0.241, 0.013)};
+            --background-secondary-alt: #{tone(0.285, 0.013)};
+            --background-modifier-border: #{tone(0.397, 0.017)};
+
+            --text-normal: #{tone(0.913, 0.013)};
+            --text-muted: #{tone(0.827, 0.017)};
+            --text-faint: #{tone(0.656, 0.017)};
+
+            --code-background: var(--background-primary-alt);
+            --table-border-color: var(--background-modifier-border);
+
+            @include palette(0.83, 0.03, 0.09);
+        }
+
+        // Light tones: surface 98, surface_container_low 96, surface_container
+        // 94, surface_container_high 92, outline_variant 80, on_surface 10,
+        // on_surface_variant 30, outline 50.
+        .theme-light:where([style*="--accent-h:"]) {
+            --background-primary: #{tone(0.983, 0.013)};
+            --background-primary-alt: #{tone(0.966, 0.013)};
+            --background-secondary: #{tone(0.95, 0.013)};
+            --background-secondary-alt: #{tone(0.932, 0.013)};
+            --background-modifier-border: #{tone(0.827, 0.017)};
+
+            --text-normal: #{tone(0.224, 0.013)};
+            --text-muted: #{tone(0.397, 0.017)};
+            --text-faint: #{tone(0.568, 0.017)};
+
+            --code-background: var(--background-primary-alt);
+            --table-border-color: var(--background-modifier-border);
+
+            @include palette(0.485, 0.03, 0.13);
+        }
+    }
+}

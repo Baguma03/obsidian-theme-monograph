@@ -1,5 +1,6 @@
 // Design tokens: fonts, type scale, and neutral grey palettes.
-// Accent colour is intentionally left to Obsidian's accent setting.
+// Accent colour is intentionally left to Obsidian's accent setting; choosing one
+// replaces these greys with the derived values in _accent-tint.scss.
 
 $font-sans: "Monograph Inter", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-mono: "Monograph Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

@@ -6,6 +6,7 @@
 | --- | --- |
 | `src/theme.scss` | Entry point; `@use`s every partial in build order |
 | `src/_tokens.scss` | Fonts, heading scale, neutral colour palettes |
+| `src/_accent-tint.scss` | Surfaces, text and palette colours derived from the chosen accent colour |
 | `src/_headings.scss` | Heading vertical rhythm and the H2 rule |
 | `src/_page-title.scss` | The folder-name eyebrow above the inline title |
 | `src/_content.scss` | Code, links, italics, tables, callouts, images, blockquotes, body text colour |
@@ -30,8 +31,10 @@
 ## SCSS partials
 
 See the table above for what each partial owns. `src/theme.scss` is the only
-file that assembles them, in this order: fonts, tokens, headings, page-title,
-content, tabs, chrome, status-bar, properties, tasks, print.
+file that assembles them, in this order: fonts, tokens, accent-tint, headings,
+page-title, content, tabs, chrome, status-bar, properties, tasks, print.
+`accent-tint` must follow `tokens`: both use the same specificity, so the
+later rules win when an accent colour is chosen.
 
 ## Generated files
 
