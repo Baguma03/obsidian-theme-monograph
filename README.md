@@ -2,15 +2,15 @@
 
 A documentation-site theme for Obsidian.
 
-![Monograph with the interface hidden until hovered](assets/monograph-focus.png)
+![Monograph in dark mode with a blue accent](assets/monograph-dark-blue.png)
 
-![Monograph in light mode](assets/monograph-light.png)
+| Dark | Light |
+| --- | --- |
+| ![Warm accent, dark mode](assets/monograph-dark-warm.png) | ![Warm accent, light mode](assets/monograph-light-warm.png) |
+| ![Green accent, dark mode](assets/monograph-dark-green.png) | ![Green accent, light mode](assets/monograph-light-green.png) |
+| ![Blue accent, dark mode](assets/monograph-dark-blue.png) | ![Sand accent, light mode](assets/monograph-light-sand.png) |
 
-| Neutral | Blue | Green | Warm |
-| --- | --- | --- | --- |
-| ![Neutral accent](assets/monograph-neutral.png) | ![Blue accent from the wallpaper](assets/monograph-blue.png) | ![Green accent from the wallpaper](assets/monograph-green.png) | ![Warm accent from the wallpaper](assets/monograph-warm.png) |
-
-The blue, green and warm variants take their accent from the wallpaper through [Matugen](docs/colors-and-matugen.md).
+Each accent here comes from the wallpaper through [Matugen](docs/colors-and-matugen.md). Without it, the accent is Obsidian's **Accent color** setting.
 
 ## Features
 

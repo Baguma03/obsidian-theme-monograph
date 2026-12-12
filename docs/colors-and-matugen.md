@@ -34,11 +34,13 @@ Disabling the snippet returns control to Obsidian's Accent color setting.
 
 ## Examples
 
-The same note with the accent taken from four different wallpapers:
+The same note with the accent taken from different wallpapers, in dark and light mode:
 
-| Neutral | Blue | Green | Warm |
-| --- | --- | --- | --- |
-| ![Neutral accent](../assets/monograph-neutral.png) | ![Blue accent](../assets/monograph-blue.png) | ![Green accent](../assets/monograph-green.png) | ![Warm accent](../assets/monograph-warm.png) |
+| Dark | Light |
+| --- | --- |
+| ![Warm accent, dark mode](../assets/monograph-dark-warm.png) | ![Warm accent, light mode](../assets/monograph-light-warm.png) |
+| ![Green accent, dark mode](../assets/monograph-dark-green.png) | ![Green accent, light mode](../assets/monograph-light-green.png) |
+| ![Blue accent, dark mode](../assets/monograph-dark-blue.png) | ![Sand accent, light mode](../assets/monograph-light-sand.png) |
 
 ## Where the accent appears
 
