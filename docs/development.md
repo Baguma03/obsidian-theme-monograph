@@ -91,18 +91,21 @@ matches its `version`.
 1. Run `npm run build` so `theme.css` is up to date.
 2. Bump `version` in `manifest.json` (e.g. `1.2.0`) and commit it together
    with the rebuilt `theme.css`.
-3. Push the commit to the default branch, then tag it with exactly the same
-   version, without a `v` prefix, and push the tag:
+3. Push the commit to the default branch, then create an annotated tag with
+   exactly the same version, without a `v` prefix. Its message becomes the
+   release notes, so write a title line followed by a list of changes. Push
+   the tag:
 
    ```sh
-   git tag 1.2.0
-   git push origin 1.2.0
+   git tag -a 1.2.2 -m "Monograph 1.2.2" -m "- What changed."
+   git push origin 1.2.2
    ```
 
 The `release` workflow (`.github/workflows/release.yml`) runs on every pushed
-tag. It fails if the tag doesn't equal the `version` in `manifest.json`;
-otherwise it creates a GitHub release for the tag with `theme.css` and
-`manifest.json` attached.
+tag. It fails if the tag doesn't equal the `version` in `manifest.json` or has
+no message. Otherwise it signs `theme.css` and `manifest.json` with GitHub
+build provenance attestations and creates a GitHub release for the tag with
+those files attached and the tag message as its notes.
 
 ---
 **Next:** [Troubleshooting](troubleshooting.md) · **See also:** [Checkboxes](checkboxes.md), [Installation](installation.md)
