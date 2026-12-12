@@ -118,11 +118,16 @@ body {
     --monograph-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
 }
 
-body .table-wrapper {
-    width: 100% !important;
+// Table wrappers fill the content width. Obsidian sizes the live preview
+// table widget with `.markdown-source-view.mod-cm6 .cm-table-widget
+// .table-wrapper { width: fit-content }`; the second selector repeats it with
+// a leading `body`, which outranks it.
+body .table-wrapper,
+body .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+    width: 100%;
 
     .table-editor {
-        width: 100% !important;
+        width: 100%;
     }
 }
 
@@ -233,10 +238,10 @@ body {
     --monograph-quote-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3Cpath%20d%3D%27M5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%27/%3E%3C/svg%3E");
 }
 
-@mixin quote-icon {
+@mixin quote-icon($left) {
     content: "";
     position: absolute;
-    left: calc(var(--monograph-quote-icon-gap) - 5px);
+    left: $left;
     width: 1.1em;
     height: 1.1em;
     background-color: var(--text-accent);
@@ -259,7 +264,7 @@ body {
     color: var(--text-muted);
 
     &::before {
-        @include quote-icon;
+        @include quote-icon(calc(var(--monograph-quote-icon-gap) - 5px));
         top: 0.25em;
     }
 }
@@ -268,7 +273,8 @@ body {
 // inline hanging indent (text-indent/padding) sized from the line's
 // current padding plus the hidden "> " marker. Both are pinned here so the
 // marker sits in the hanging indent and the text starts at the inset on
-// every line; the icon goes on the first line of each quote.
+// every line; the icon goes on the first line of each quote. The values are
+// inline styles, which no selector outranks, so these two need !important.
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
     font-size: 14px;
     padding-inline-start: var(--monograph-quote-text-inset) !important;
@@ -276,8 +282,7 @@ body {
     color: var(--text-muted);
 
     &:not(.HyperMD-quote + .HyperMD-quote)::after {
-        @include quote-icon;
-        left: calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px);
+        @include quote-icon(calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px));
         top: 0.35em;
     }
 }

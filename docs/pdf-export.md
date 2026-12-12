@@ -13,11 +13,11 @@ active for **Export to PDF**.
   printing.
 - Layout stays intact across page breaks: code blocks, tables, callouts,
   blockquotes, images, math blocks, Mermaid diagrams and task list items all
-  get `break-inside: avoid`, so they aren't split mid-block across a page
-  boundary.
+  get `page-break-inside: avoid` (the CSS 2 alias of `break-inside`), so
+  they aren't split mid-block across a page boundary.
 - Headings avoid breaking right after themselves or in their own middle
-  (`break-after: avoid; break-inside: avoid`), so a heading doesn't end up
-  alone at the bottom of a page.
+  (`page-break-after: avoid; page-break-inside: avoid`), so a heading
+  doesn't end up alone at the bottom of a page.
 - Paragraphs and list items keep at least 3 lines together at the top or
   bottom of a page (`orphans: 3; widows: 3`).
 

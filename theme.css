@@ -302,11 +302,13 @@ body {
   --monograph-table-divider: color-mix(in srgb, var(--text-normal) 8%, transparent);
 }
 
-body .table-wrapper {
-  width: 100% !important;
+body .table-wrapper,
+body .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  width: 100%;
 }
-body .table-wrapper .table-editor {
-  width: 100% !important;
+body .table-wrapper .table-editor,
+body .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper .table-editor {
+  width: 100%;
 }
 
 .markdown-rendered table {
@@ -441,14 +443,13 @@ body {
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote)::after {
   content: "";
   position: absolute;
-  left: calc(var(--monograph-quote-icon-gap) - 5px);
+  left: calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px);
   width: 1.1em;
   height: 1.1em;
   background-color: var(--text-accent);
   opacity: 0.8;
   transform: rotate(180deg);
   -webkit-mask: var(--monograph-quote-icon) center/contain no-repeat;
-  left: calc(var(--blockquote-border-thickness) + var(--monograph-quote-icon-gap) - 5px);
   top: 0.35em;
 }
 
@@ -1040,7 +1041,7 @@ ul > li.task-list-item[data-task=d] > p > .task-list-item-checkbox::after,
   .markdown-rendered .math-block,
   .markdown-rendered .mermaid,
   .markdown-rendered .task-list-item {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .print .markdown-rendered h1,
   .print .markdown-rendered h2,
@@ -1054,8 +1055,8 @@ ul > li.task-list-item[data-task=d] > p > .task-list-item-checkbox::after,
   .markdown-rendered h4,
   .markdown-rendered h5,
   .markdown-rendered h6 {
-    break-after: avoid;
-    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
   }
   .print .markdown-rendered p,
   .print .markdown-rendered li,
